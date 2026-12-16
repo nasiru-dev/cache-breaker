@@ -25,6 +25,8 @@ class ModelCall:
     cache_write_tokens: int
     output_tokens: int
     latency_ms: float
+    reasoning_tokens: int = 0
+    retries_429: int = 0
 
 
 @dataclass

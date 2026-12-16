@@ -1,0 +1,91 @@
+{
+  "failed_variant": "baseline",
+  "failed_session_idx": 0,
+  "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "model": "gemini-3.5-flash-lite",
+  "completed_sessions": [],
+  "completed_turns": [],
+  "rate_limit_events": [
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 3,
+      "attempt": 1,
+      "wait_s": 2.6,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 3,
+      "attempt": 2,
+      "wait_s": 4.7,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 3,
+      "attempt": 3,
+      "wait_s": 9.0,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 5,
+      "attempt": 1,
+      "wait_s": 2.7,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 5,
+      "attempt": 2,
+      "wait_s": 4.8,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 6,
+      "attempt": 1,
+      "wait_s": 2.5,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 6,
+      "attempt": 2,
+      "wait_s": 4.7,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 6,
+      "attempt": 3,
+      "wait_s": 8.9,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 6,
+      "attempt": 4,
+      "wait_s": 16.5,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "session_id": "cb-baseline-00-c2a5eef2",
+      "turn": 6,
+      "attempt": 5,
+      "wait_s": 30.1,
+      "kind": "transient",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "requests_sent": 23
+}

@@ -17,6 +17,7 @@ from pathlib import Path
 
 import sentry_sdk
 from sentry_sdk.envelope import Envelope
+from sentry_sdk.integrations.google_genai import GoogleGenAIIntegration
 from sentry_sdk.integrations.logging import LoggingIntegration
 from sentry_sdk.transport import Transport
 
@@ -65,7 +66,7 @@ def init_sentry(mode: str, environment: str, capture_path: Path | None = None) -
         data_collection={"gen_ai": {"inputs": True, "outputs": True}},
         # Sentry Logs: SDK 3.x sends logs by default (no enable flag). Structured logs go
         # through sentry_sdk.logger; stdlib logging records at WARNING+ are forwarded too.
-        integrations=[LoggingIntegration(level=logging.WARNING)],
+        integrations=[LoggingIntegration(level=logging.WARNING), GoogleGenAIIntegration()],
         _experiments={"agent_setup_complete": True},
     )
     if mode == "off":

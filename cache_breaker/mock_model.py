@@ -41,8 +41,9 @@ STEP = 128
 
 
 class PrefixCacheSim:
-    def __init__(self) -> None:
+    def __init__(self, min_cache: int = MIN_CACHE) -> None:
         self.seen: set[str] = set()
+        self.min_cache = min_cache
 
     @staticmethod
     def _h(tokens: list[int]) -> str:
@@ -51,13 +52,13 @@ class PrefixCacheSim:
     def lookup_and_store(self, tokens: list[int]) -> tuple[int, int]:
         """Returns (cached_tokens, cache_write_tokens)."""
         cached = 0
-        for n in range(MIN_CACHE, len(tokens) + 1, STEP):
+        for n in range(self.min_cache, len(tokens) + 1, STEP):
             if self._h(tokens[:n]) in self.seen:
                 cached = n
             else:
                 break
         written = 0
-        for n in range(MIN_CACHE, len(tokens) + 1, STEP):
+        for n in range(self.min_cache, len(tokens) + 1, STEP):
             h = self._h(tokens[:n])
             if h not in self.seen:
                 self.seen.add(h)

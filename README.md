@@ -1,6 +1,6 @@
 # Cache Breaker
 
-**One timestamp at the top of a system prompt silently turns off OpenAI prompt caching.**
+**One timestamp at the top of a system prompt silently turns off provider prompt caching (OpenAI and Gemini implicit caching).**
 Nothing errors, the answers look the same, and the bill goes up. This repo reproduces that
 bug in a realistic multi-turn support agent, makes it visible with
 [Sentry Agent Tracing](https://docs.sentry.io/product/insights/ai/agents/), fixes it, and
@@ -140,4 +140,39 @@ cache_breaker/
   mock_model.py      # MOCK model for keyless testing
   pricing.py         # price table with source URL and fetch date
 scripts/             # mock.sh, smoke.sh, experiment.sh
+```
+
+
+## Gemini provider (default)
+
+The default provider is now Google Gemini (`--provider gemini`), run on a free-tier AI Studio key
+(`GEMINI_API_KEY`). OpenAI stays selectable with `--provider openai`. Mock mode works for both.
+
+- **Model:** `gemini-3.5-flash-lite` (thinking_level `low`, same for both variants). `gemini-4-hydrogen` and
+  `gemini-3.8-flash` were tried first, but both hit the free tier's daily limit of 20 requests per day per model
+  (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`). Flash-Lite's free tier allows 15 requests per minute
+  (`GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, limit 15, seen in a live 429).
+- **Implicit caching:** enabled by default. Gemini 3 models need at least 4,096 input tokens
+  (https://ai.google.dev/gemini-api/docs/caching, fetched 2026-12-16). The handbook was extended to 4,295 o200k
+  tokens, and live requests start at about 5,100 prompt tokens. Cached tokens come from
+  `usage_metadata.cached_content_token_count`. Note that the pricing page lists "Context caching" for
+  gemini-3.5-flash-lite on the Free tier as "Not available", yet the free-tier API did report cached tokens.
+- **Integration:** google-genai SDK. Sentry's `GoogleGenAIIntegration` creates one `gen_ai.chat` span per
+  `generate_content` call (`gen_ai.provider.name=gcp.gemini`, usage including cache_read when non-zero, and
+  `gen_ai.cost.*`). The custom loop in `cache_breaker/gemini_agent.py` adds `gen_ai.invoke_agent` (one per
+  turn) and `gen_ai.execute_tool` spans by hand. Automatic function calling is disabled so the loop runs the tools.
+- **Variants:** baseline puts `Current time ... | request_id ...` at the start of `system_instruction`.
+  Fixed keeps `system_instruction` as the handbook only and appends the dynamic context to the user message.
+- **Reliability:** every request has a hard timeout (`CB_GEMINI_TIMEOUT_MS`, default 120000 ms), and the SDK's own
+  retries are disabled (`retry_options.attempts=1`). All retries happen in the harness: at most 5, each wait capped
+  at 60 s, and each retry is logged to stdout (`[429]` / `[transient]`). A daily-quota 429 stops the run instead of
+  sleeping. Every request and its result are logged (`[call]` / `[ok]`). If a run fails, completed sessions and the
+  retry log are saved to `partial_failure.json`.
+- **Prices** (paid Standard tier, USD per 1M tokens, used for equivalent cost): gemini-3.5-flash-lite input 0.30,
+  cached input 0.03, output 2.50 (https://ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-16).
+
+```bash
+./scripts/smoke.sh gemini        # 1 session per variant, real Sentry
+./scripts/mock.sh 2 gemini
+.venv/bin/python -m cache_breaker.experiment --provider gemini --model gemini-3.5-flash-lite --sessions 1 --sentry real
 ```

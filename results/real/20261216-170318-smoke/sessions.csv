@@ -1,0 +1,3 @@
+variant,session_idx,session_id,trace_id,turns,model_calls,input_tokens,cached_tokens,cache_write_tokens,output_tokens,reasoning_tokens,cached_ratio,latency_ms,retries_429,tool_calls,tool_errors,cost_usd
+baseline,0,cb-baseline-00-0de29b74,f6594fa8041c4565afaaf0a39a2a7cf1,8,15,115136,4030,0,4901,3825,0.035,70628.2,0,7,1,0.0457052
+fixed,0,cb-fixed-00-6e7d741c,82202f6fe8bf47ee8a1ec5900077807e,8,15,118772,70500,0,4523,3455,0.5936,39462.7,1,7,1,0.0279041

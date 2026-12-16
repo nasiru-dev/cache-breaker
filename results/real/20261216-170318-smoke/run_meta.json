@@ -1,0 +1,61 @@
+{
+  "data_kind": "REAL (Google Gemini API)",
+  "provider": "gemini",
+  "thinking_level": "low",
+  "mock": false,
+  "run_id": "20261216-170318-smoke",
+  "started_utc": "2026-12-16T16:03:18+00:00",
+  "finished_utc": "2026-12-16T16:05:09+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.2,
+  "sessions_per_variant": 1,
+  "turns_per_session": 8,
+  "variants": [
+    "baseline",
+    "fixed"
+  ],
+  "agent_name": "Kestrel Support Agent",
+  "prompt_cache_key": "kestrel-support-handbook-v7",
+  "sentry_mode": "real",
+  "sentry_environments": {
+    "baseline": "baseline",
+    "fixed": "fixed"
+  },
+  "release": "cache-breaker@0.1.0",
+  "handbook_chars": 18230,
+  "handbook_tokens_o200k": 4295,
+  "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "pricing_fetched_on": "2026-12-16",
+  "cost_basis": "equivalent paid-tier cost computed locally",
+  "versions": {
+    "sentry-sdk": "3.1.0",
+    "openai-agents": "0.27.0",
+    "openai": "3.71.0",
+    "google-genai": "3.10.0"
+  },
+  "rate_limit_429": {
+    "retries": 1,
+    "wait_s": 20.5,
+    "events": [
+      {
+        "session_id": "cb-baseline-00-0de29b74",
+        "turn": 5,
+        "attempt": 1,
+        "wait_s": 2.1,
+        "kind": "transient",
+        "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "session_id": "cb-fixed-00-6e7d741c",
+        "turn": 4,
+        "attempt": 1,
+        "kind": "429",
+        "quota_id": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+        "server_retry_delay_s": 20.0,
+        "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate"
+      }
+    ]
+  },
+  "python": "3.13.5",
+  "platform": "Linux-6.12.115+-x86_64-with-glibc2.41"
+}
