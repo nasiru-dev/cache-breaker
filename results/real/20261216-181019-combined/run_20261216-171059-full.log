@@ -1,0 +1,787 @@
+  [call] baseline turn 1 gemini-3.5-flash-lite request #1
+  [ok]   1.3s in=5137 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #2
+  [ok]   1.4s in=5477 cached=None out=69
+  [call] baseline turn 1 gemini-3.5-flash-lite request #3
+  [ok]   1.3s in=5964 cached=None out=117
+  [call] baseline turn 2 gemini-3.5-flash-lite request #4
+  [ok]   1.3s in=6181 cached=None out=127
+  [call] baseline turn 3 gemini-3.5-flash-lite request #5
+  [ok]   0.7s in=6452 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #6
+  [ok]   1.1s in=6725 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #7
+  [ok]   1.8s in=6891 cached=None out=72
+  [call] baseline turn 3 gemini-3.5-flash-lite request #8
+  [ok]   2.1s in=7233 cached=None out=93
+  [call] baseline turn 4 gemini-3.5-flash-lite request #9
+  [ok]   1.2s in=7501 cached=None out=46
+  [call] baseline turn 5 gemini-3.5-flash-lite request #10
+  [ok]   0.7s in=7642 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #11
+  [ok]   6.4s in=7731 cached=None out=40
+  [call] baseline turn 6 gemini-3.5-flash-lite request #12
+  [ok]   0.7s in=7866 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #13
+  [ok]   1.6s in=8096 cached=None out=124
+  [call] baseline turn 7 gemini-3.5-flash-lite request #14
+  [ok]   1.5s in=8587 cached=None out=144
+  [call] baseline turn 8 gemini-3.5-flash-lite request #15
+  [ok]   2.0s in=8945 cached=None out=140
+baseline session 00  status=ok in=106428 cached=     0 (  0.0%) out= 3116 tools=7 err=1 cost_usd=0.03972 trace_id=d5f6fd99f2914d259abde86eb5a687a3
+  [call] fixed turn 1 gemini-3.5-flash-lite request #16
+  [ok]   1.1s in=5145 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #17
+  [ok]   2.5s in=5507 cached=2025 out=70
+  [call] fixed turn 1 gemini-3.5-flash-lite request #18
+  [ok]   1.3s in=6266 cached=4049 out=100
+  [call] fixed turn 2 gemini-3.5-flash-lite request #19
+  [ok]   1.2s in=6619 cached=4044 out=96
+  [call] fixed turn 3 gemini-3.5-flash-lite request #20
+  [ok]   0.7s in=6976 cached=4040 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #21
+  [ok]   0.7s in=7238 cached=4036 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #22
+  [ok]   1.4s in=7391 cached=4032 out=76
+  [call] fixed turn 3 gemini-3.5-flash-lite request #23
+  [ok]   1.3s in=7752 cached=4030 out=97
+  [call] fixed turn 4 gemini-3.5-flash-lite request #24
+  [ok]   1.0s in=8047 cached=4026 out=44
+  [call] fixed turn 5 gemini-3.5-flash-lite request #25
+  [ok]   0.7s in=8296 cached=6034 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #26
+  [ok]   1.0s in=8427 cached=6029 out=36
+  [call] fixed turn 6 gemini-3.5-flash-lite request #27
+  [ok]   0.9s in=8617 cached=6023 out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #28
+  [ok]   1.6s in=8857 cached=6020 out=89
+  [call] fixed turn 7 gemini-3.5-flash-lite request #29
+  [ok]   2.0s in=9273 cached=6018 out=155
+  [call] fixed turn 8 gemini-3.5-flash-lite request #30
+  [ok]   3.0s in=9890 cached=6018 out=130
+fixed    session 00  status=ok in=114301 cached= 66424 ( 58.1%) out= 3474 tools=7 err=1 cost_usd=0.02504 trace_id=c29fdaf2dd2d42efa83d22039e446450
+  [call] baseline turn 1 gemini-3.5-flash-lite request #31
+  [ok]   10.5s in=5133 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #32
+  [ok]   1.9s in=5495 cached=None out=69
+  [call] baseline turn 1 gemini-3.5-flash-lite request #33
+  [ok]   2.7s in=6175 cached=None out=119
+  [call] baseline turn 2 gemini-3.5-flash-lite request #34
+  [ok]   1.8s in=6589 cached=None out=96
+  [call] baseline turn 3 gemini-3.5-flash-lite request #35
+  [ok]   1.4s in=6836 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #36
+  [ok]   2.0s in=7141 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #37
+  [ok]   8.2s in=7404 cached=None out=80
+  [call] baseline turn 3 gemini-3.5-flash-lite request #38
+  [ok]   7.1s in=7939 cached=None out=98
+  [call] baseline turn 4 gemini-3.5-flash-lite request #39
+  [ok]   2.8s in=8204 cached=None out=41
+  [call] baseline turn 5 gemini-3.5-flash-lite request #40
+  [ok]   0.8s in=8439 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #41
+  [ok]   1.1s in=8571 cached=None out=33
+  [call] baseline turn 6 gemini-3.5-flash-lite request #42
+  [ok]   0.8s in=8705 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #43
+  [ok]   1.9s in=8946 cached=None out=95
+  [call] baseline turn 7 gemini-3.5-flash-lite request #44
+  [ok]   1.5s in=9513 cached=None out=141
+  [call] baseline turn 8 gemini-3.5-flash-lite request #45
+  [ok]   1.7s in=9935 cached=None out=123
+baseline session 01  status=ok in=115025 cached=     0 (  0.0%) out= 4152 tools=7 err=1 cost_usd=0.04489 trace_id=8b3c79653b2e4712972dcdcb325ce389
+  [call] fixed turn 1 gemini-3.5-flash-lite request #46
+  [ok]   0.6s in=5146 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #47
+  [ok]   1.9s in=5485 cached=2025 out=70
+  [call] fixed turn 1 gemini-3.5-flash-lite request #48
+  [ok]   1.3s in=6204 cached=4049 out=110
+  [call] fixed turn 2 gemini-3.5-flash-lite request #49
+  [ok]   1.2s in=6515 cached=4043 out=91
+  [call] fixed turn 3 gemini-3.5-flash-lite request #50
+  [ok]   0.8s in=6878 cached=4039 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #51
+  [ok]   0.6s in=7167 cached=4036 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #52
+  [ok]   1.4s in=7324 cached=4032 out=76
+  [call] fixed turn 3 gemini-3.5-flash-lite request #53
+  [ok]   1.6s in=7672 cached=4029 out=164
+  [call] fixed turn 4 gemini-3.5-flash-lite request #54
+  [ok]   1.1s in=8067 cached=6040 out=116
+  [call] fixed turn 5 gemini-3.5-flash-lite request #55
+  [ok]   0.6s in=8452 cached=6036 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #56
+  [ok]   1.8s in=8584 cached=6031 out=50
+  [call] fixed turn 6 gemini-3.5-flash-lite request #57
+  [ok]   1.9s in=8862 cached=6027 out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #58
+  [ok]   1.5s in=9101 cached=6023 out=100
+  [call] fixed turn 7 gemini-3.5-flash-lite request #59
+  [ok]   1.4s in=9556 cached=6021 out=145
+  [call] fixed turn 8 gemini-3.5-flash-lite request #60
+  [ok]   1.4s in=10030 cached=6020 out=163
+fixed    session 01  status=ok in=115043 cached= 68451 ( 59.5%) out= 3662 tools=7 err=1 cost_usd=0.02519 trace_id=141566e0e08340548561e5e71c825ad8
+  [call] baseline turn 1 gemini-3.5-flash-lite request #61
+  [ok]   0.6s in=5133 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #62
+  [ok]   2.0s in=5493 cached=None out=71
+  [call] baseline turn 1 gemini-3.5-flash-lite request #63
+  [ok]   1.4s in=6159 cached=None out=126
+  [call] baseline turn 2 gemini-3.5-flash-lite request #64
+  [ok]   1.3s in=6496 cached=None out=82
+  [call] baseline turn 3 gemini-3.5-flash-lite request #65
+  [ok]   10.6s in=6783 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #66
+  [ok]   2.0s in=7053 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #67
+  [ok]   3.8s in=7240 cached=None out=78
+  [call] baseline turn 3 gemini-3.5-flash-lite request #68
+  [ok]   3.8s in=7731 cached=None out=112
+  [call] baseline turn 4 gemini-3.5-flash-lite request #69
+  [ok]   1.5s in=8017 cached=None out=46
+  [call] baseline turn 5 gemini-3.5-flash-lite request #70
+  [ok]   0.9s in=8213 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #71
+  [ok]   2.4s in=8307 cached=None out=38
+  [call] baseline turn 6 gemini-3.5-flash-lite request #72
+  [ok]   0.7s in=8452 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #73
+  [ok]   1.8s in=8689 cached=None out=100
+  [call] baseline turn 7 gemini-3.5-flash-lite request #74
+  [ok]   3.0s in=9190 cached=None out=182
+  [call] baseline turn 8 gemini-3.5-flash-lite request #75
+  [ok]   1.8s in=9795 cached=None out=131
+baseline session 02  status=ok in=112751 cached=     0 (  0.0%) out= 4004 tools=7 err=1 cost_usd=0.04384 trace_id=4908e20dde87409f8df5c02de130d245
+  [call] fixed turn 1 gemini-3.5-flash-lite request #76
+  [ok]   1.0s in=5145 cached=2027 out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #77
+  [ok]   1.9s in=5524 cached=2025 out=550
+  [call] fixed turn 1 gemini-3.5-flash-lite request #78
+  [ok]   1.1s in=6137 cached=4051 out=129
+  [call] fixed turn 2 gemini-3.5-flash-lite request #79
+  [ok]   1.3s in=6379 cached=4045 out=113
+  [call] fixed turn 3 gemini-3.5-flash-lite request #80
+  [ok]   1.0s in=6718 cached=4040 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #81
+  [ok]   0.9s in=7020 cached=4037 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #82
+  [ok]   2.8s in=7190 cached=4033 out=80
+  [call] fixed turn 3 gemini-3.5-flash-lite request #83
+  [ok]   1.4s in=7664 cached=4031 out=150
+  [call] fixed turn 4 gemini-3.5-flash-lite request #84
+  [ok]   1.1s in=8057 cached=4028 out=42
+  [call] fixed turn 5 gemini-3.5-flash-lite request #85
+  [ok]   0.6s in=8374 cached=6038 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #86
+  [ok]   1.1s in=8466 cached=6032 out=36
+  [call] fixed turn 6 gemini-3.5-flash-lite request #87
+  [ok]   0.7s in=8690 cached=6027 out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #88
+  [ok]   2.4s in=8930 cached=6023 out=172
+  [call] fixed turn 7 gemini-3.5-flash-lite request #89
+  [ok]   1.0s in=9634 cached=6025 out=93
+  [call] fixed turn 8 gemini-3.5-flash-lite request #90
+  [ok]   1.6s in=9960 cached=6021 out=146
+fixed    session 02  status=ok in=113888 cached= 68483 ( 60.1%) out= 3607 tools=7 err=1 cost_usd=0.02469 trace_id=cbffde519fb74af780becdfc1b041ec2
+  [call] baseline turn 1 gemini-3.5-flash-lite request #91
+  [ok]   0.9s in=5136 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #92
+  [ok]   1.5s in=5487 cached=None out=73
+  [call] baseline turn 1 gemini-3.5-flash-lite request #93
+  [ok]   1.4s in=6087 cached=None out=85
+  [call] baseline turn 2 gemini-3.5-flash-lite request #94
+  [ok]   1.5s in=6283 cached=None out=92
+  [call] baseline turn 3 gemini-3.5-flash-lite request #95
+  [ok]   1.0s in=6538 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #96
+  [ok]   0.9s in=6838 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #97
+  [ok]   5.8s in=7025 cached=None out=80
+  [call] baseline turn 3 gemini-3.5-flash-lite request #98
+  [ok]   2.6s in=7392 cached=None out=94
+  [call] baseline turn 4 gemini-3.5-flash-lite request #99
+  [ok]   0.9s in=7672 cached=None out=43
+  [call] baseline turn 5 gemini-3.5-flash-lite request #100
+  [ok]   0.6s in=7821 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #101
+  [ok]   1.7s in=7918 cached=None out=42
+  [call] baseline turn 6 gemini-3.5-flash-lite request #102
+  [ok]   0.8s in=8131 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #103
+  [ok]   5.8s in=8361 cached=None out=114
+  [call] baseline turn 7 gemini-3.5-flash-lite request #104
+  [ok]   2.7s in=8876 cached=None out=167
+  [call] baseline turn 8 gemini-3.5-flash-lite request #105
+  [ok]   2.9s in=9392 cached=None out=143
+baseline session 03  status=ok in=108957 cached=     0 (  0.0%) out= 3561 tools=7 err=1 cost_usd=0.04159 trace_id=467a7856cae5487f8e034ba84a23b63a
+  [call] fixed turn 1 gemini-3.5-flash-lite request #106
+  [ok]   1.2s in=5143 cached=2027 out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #107
+  [ok]   5.2s in=5492 cached=2025 out=71
+  [call] fixed turn 1 gemini-3.5-flash-lite request #108
+  [ok]   4.0s in=6024 cached=None out=105
+  [call] fixed turn 2 gemini-3.5-flash-lite request #109
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.2s
+  [call] fixed turn 2 gemini-3.5-flash-lite request #110 (attempt 2)
+  [transient] ServerError after 4.8s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.0s
+  [call] fixed turn 2 gemini-3.5-flash-lite request #111 (attempt 3)
+  [transient] ServerError after 3.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.8s
+  [call] fixed turn 2 gemini-3.5-flash-lite request #112 (attempt 4)
+  [transient] ServerError after 0.7s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.2s
+  [call] fixed turn 2 gemini-3.5-flash-lite request #113 (attempt 5)
+  [transient] ServerError after 0.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.9s
+  [call] fixed turn 2 gemini-3.5-flash-lite request #114 (attempt 6)
+  [error] ServerError after 4.6s, not retrying: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  [session failed] fixed 03 attempt 1 at turn 2: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea
+fixed    session 03  status=failed in= 16659 cached=  4052 ( 24.3%) out=  756 tools=2 err=0 cost_usd=0.00579 trace_id=4fe9cac77014403b8fceba2aef2746e7
+  session failed; cooling down 60s, then re-running fixed 03 once (both attempts are reported)
+  [call] fixed turn 1 gemini-3.5-flash-lite request #115
+  [transient] ServerError after 0.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.4s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #116 (attempt 2)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.4s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #117 (attempt 3)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.7s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #118 (attempt 4)
+  [transient] ServerError after 10.9s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.7s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #119 (attempt 5)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.1s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #120 (attempt 6)
+  [error] ServerError after 1.6s, not retrying: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  [session failed] fixed 03 attempt 2 at turn 1: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea
+fixed    session 03  status=failed in=     0 cached=     0 (  0.0%) out=    0 tools=0 err=0 cost_usd=0.00000 trace_id=adb1017a8a884b8abff59cbc886fbeb1
+  [call] baseline turn 1 gemini-3.5-flash-lite request #121
+  [ok]   21.3s in=5132 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #122
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.7s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #123 (attempt 2)
+  [transient] ServerError after 119.5s: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':; retry 2/5 in 4.8s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #124 (attempt 3)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.5s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #125 (attempt 4)
+  [transient] ServerError after 0.7s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.0s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #126 (attempt 5)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.1s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #127 (attempt 6)
+  [error] ServerError after 0.3s, not retrying: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  [session failed] baseline 04 attempt 1 at turn 1: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea
+baseline session 04  status=failed in=     0 cached=     0 (  0.0%) out=    0 tools=1 err=0 cost_usd=0.00000 trace_id=925eac46649a426fbaea187e6c2a9240
+  session failed; cooling down 60s, then re-running baseline 04 once (both attempts are reported)
+  [call] baseline turn 1 gemini-3.5-flash-lite request #128
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.9s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #129 (attempt 2)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.8s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #130 (attempt 3)
+  [transient] ServerError after 0.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 9.0s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #131 (attempt 4)
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.3s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #132 (attempt 5)
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.1s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #133 (attempt 6)
+  [error] ServerError after 0.6s, not retrying: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  [session failed] baseline 04 attempt 2 at turn 1: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea
+baseline session 04  status=failed in=     0 cached=     0 (  0.0%) out=    0 tools=0 err=0 cost_usd=0.00000 trace_id=736a2cdfceba4a40a0f2e443241c0f67
+  [call] fixed turn 1 gemini-3.5-flash-lite request #134
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.0s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #135 (attempt 2)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.2s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #136 (attempt 3)
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.9s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #137 (attempt 4)
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.9s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #138 (attempt 5)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.1s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #139 (attempt 6)
+  [error] ServerError after 0.5s, not retrying: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  [session failed] fixed 04 attempt 1 at turn 1: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea
+fixed    session 04  status=failed in=     0 cached=     0 (  0.0%) out=    0 tools=0 err=0 cost_usd=0.00000 trace_id=52697cfcdecf469faa1fb3a8f8466abc
+  session failed; cooling down 60s, then re-running fixed 04 once (both attempts are reported)
+  [call] fixed turn 1 gemini-3.5-flash-lite request #140
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.3s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #141 (attempt 2)
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 5.0s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #142 (attempt 3)
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.5s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #143 (attempt 4)
+  [transient] ServerError after 0.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.6s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #144 (attempt 5)
+  [transient] ServerError after 0.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.9s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #145 (attempt 6)
+  [ok]   2.2s in=5147 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #146
+  [ok]   4.2s in=5521 cached=2025 out=70
+  [call] fixed turn 1 gemini-3.5-flash-lite request #147
+  [ok]   5.1s in=6306 cached=4049 out=116
+  [call] fixed turn 2 gemini-3.5-flash-lite request #148
+  [transient] ServerError after 4.7s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.5s
+  [call] fixed turn 2 gemini-3.5-flash-lite request #149 (attempt 2)
+  [ok]   1.4s in=6846 cached=4046 out=100
+  [call] fixed turn 3 gemini-3.5-flash-lite request #150
+  [ok]   1.1s in=7241 cached=4042 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #151
+  [ok]   0.9s in=7560 cached=4039 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #152
+  [ok]   2.8s in=7713 cached=4035 out=75
+  [call] fixed turn 3 gemini-3.5-flash-lite request #153
+  [transient] ServerError after 3.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.3s
+  [call] fixed turn 3 gemini-3.5-flash-lite request #154 (attempt 2)
+  [ok]   2.7s in=8115 cached=6050 out=115
+  [call] fixed turn 4 gemini-3.5-flash-lite request #155
+  [ok]   1.0s in=8486 cached=6045 out=53
+  [call] fixed turn 5 gemini-3.5-flash-lite request #156
+  [ok]   1.1s in=8802 cached=6041 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #157
+  [ok]   1.5s in=8937 cached=6035 out=39
+  [call] fixed turn 6 gemini-3.5-flash-lite request #158
+  [ok]   1.1s in=9208 cached=6031 out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #159
+  [transient] ServerError after 5.7s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.6s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #160 (attempt 2)
+  [transient] ServerError after 4.9s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.6s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #161 (attempt 3)
+  [transient] ServerError after 2.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.6s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #162 (attempt 4)
+  [transient] ServerError after 4.1s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.7s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #163 (attempt 5)
+  [transient] ServerError after 6.0s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.2s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #164 (attempt 6)
+  [error] ServerError after 3.3s, not retrying: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  [session failed] fixed 04 attempt 2 at turn 6: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea
+fixed    session 04  status=failed in= 80674 cached= 46407 ( 57.5%) out= 2858 tools=7 err=1 cost_usd=0.01882 trace_id=ff00a5ca08db4a648ada335f698858cc
+  [call] baseline turn 1 gemini-3.5-flash-lite request #165
+  [ok]   0.9s in=5132 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #166
+  [ok]   2.1s in=5618 cached=None out=71
+  [call] baseline turn 1 gemini-3.5-flash-lite request #167
+  [ok]   1.5s in=6297 cached=None out=114
+  [call] baseline turn 2 gemini-3.5-flash-lite request #168
+  [ok]   2.4s in=6609 cached=None out=101
+  [call] baseline turn 3 gemini-3.5-flash-lite request #169
+  [ok]   0.9s in=7110 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #170
+  [ok]   0.9s in=7434 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #171
+  [ok]   3.8s in=7632 cached=None out=68
+  [call] baseline turn 3 gemini-3.5-flash-lite request #172
+  [ok]   1.4s in=8141 cached=None out=110
+  [call] baseline turn 4 gemini-3.5-flash-lite request #173
+  [ok]   3.4s in=8420 cached=None out=135
+  [call] baseline turn 5 gemini-3.5-flash-lite request #174
+  [ok]   1.0s in=8894 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #175
+  [ok]   0.8s in=9042 cached=None out=43
+  [call] baseline turn 6 gemini-3.5-flash-lite request #176
+  [ok]   0.7s in=9220 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #177
+  [ok]   1.6s in=9459 cached=None out=95
+  [call] baseline turn 7 gemini-3.5-flash-lite request #178
+  [ok]   2.9s in=9978 cached=None out=166
+  [call] baseline turn 8 gemini-3.5-flash-lite request #179
+  [ok]   2.3s in=10541 cached=None out=163
+baseline session 05  status=ok in=119527 cached=     0 (  0.0%) out= 5105 tools=7 err=1 cost_usd=0.04862 trace_id=c4d057cb9c4c46098e74299c793b739b
+  [call] fixed turn 1 gemini-3.5-flash-lite request #180
+  [ok]   0.6s in=5146 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #181
+  [ok]   10.2s in=5509 cached=2025 out=70
+  [call] fixed turn 1 gemini-3.5-flash-lite request #182
+  [ok]   5.3s in=6216 cached=4049 out=120
+  [call] fixed turn 2 gemini-3.5-flash-lite request #183
+  [ok]   5.5s in=6774 cached=4045 out=88
+  [call] fixed turn 3 gemini-3.5-flash-lite request #184
+  [ok]   3.1s in=7218 cached=4042 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #185
+  [ok]   3.1s in=7488 cached=4038 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #186
+  [ok]   4.1s in=7667 cached=4034 out=75
+  [call] fixed turn 3 gemini-3.5-flash-lite request #187
+  [ok]   2.9s in=8110 cached=6050 out=135
+  [call] fixed turn 4 gemini-3.5-flash-lite request #188
+  [transient] ServerError after 59.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.4s
+  [call] fixed turn 4 gemini-3.5-flash-lite request #189 (attempt 2)
+  [transient] ServerError after 10.0s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.7s
+  [call] fixed turn 4 gemini-3.5-flash-lite request #190 (attempt 3)
+  [transient] ServerError after 0.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.1s
+  [call] fixed turn 4 gemini-3.5-flash-lite request #191 (attempt 4)
+  [transient] ServerError after 0.8s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.0s
+  [call] fixed turn 4 gemini-3.5-flash-lite request #192 (attempt 5)
+  [transient] ServerError after 0.7s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.3s
+  [call] fixed turn 4 gemini-3.5-flash-lite request #193 (attempt 6)
+  [error] ServerError after 0.3s, not retrying: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  [session failed] fixed 05 attempt 1 at turn 4: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea
+fixed    session 05  status=failed in= 54128 cached= 28283 ( 52.2%) out= 2583 tools=5 err=0 cost_usd=0.01506 trace_id=e663761f387548d5989f98404e46cf3e
+  session failed; cooling down 60s, then re-running fixed 05 once (both attempts are reported)
+  [call] fixed turn 1 gemini-3.5-flash-lite request #194
+  [ok]   5.1s in=5143 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #195
+  [transient] ServerError after 0.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.2s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #196 (attempt 2)
+  [ok]   3.8s in=5503 cached=2025 out=69
+  [call] fixed turn 1 gemini-3.5-flash-lite request #197
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.3s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #198 (attempt 2)
+  [transient] ServerError after 1.0s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.7s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #199 (attempt 3)
+  [transient] ServerError after 12.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.2s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #200 (attempt 4)
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.7s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #201 (attempt 5)
+  [transient] ServerError after 0.7s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 5/5 in 32.2s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #202 (attempt 6)
+  [ok]   6.2s in=6105 cached=4048 out=115
+  [call] fixed turn 2 gemini-3.5-flash-lite request #203
+  [ok]   2.4s in=6593 cached=4044 out=92
+  [call] fixed turn 3 gemini-3.5-flash-lite request #204
+  [ok]   4.1s in=6931 cached=4040 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #205
+  [transient] ServerError after 1.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.5s
+  [call] fixed turn 3 gemini-3.5-flash-lite request #206 (attempt 2)
+  [ok]   2.1s in=7210 cached=4036 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #207
+  [ok]   3.1s in=7375 cached=None out=75
+  [call] fixed turn 3 gemini-3.5-flash-lite request #208
+  [ok]   4.1s in=7812 cached=4030 out=175
+  [call] fixed turn 4 gemini-3.5-flash-lite request #209
+  [transient] ServerError after 0.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.1s
+  [call] fixed turn 4 gemini-3.5-flash-lite request #210 (attempt 2)
+  [ok]   2.6s in=8298 cached=6043 out=41
+  [call] fixed turn 5 gemini-3.5-flash-lite request #211
+  [transient] ServerError after 0.8s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.8s
+  [call] fixed turn 5 gemini-3.5-flash-lite request #212 (attempt 2)
+  [ok]   3.1s in=8535 cached=6037 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #213
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.2s
+  [call] fixed turn 5 gemini-3.5-flash-lite request #214 (attempt 2)
+  [ok]   2.1s in=8628 cached=6032 out=40
+  [call] fixed turn 6 gemini-3.5-flash-lite request #215
+  [ok]   4.8s in=8846 cached=6026 out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #216
+  [transient] ServerError after 2.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 3.0s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #217 (attempt 2)
+  [transient] ServerError after 0.9s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.9s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #218 (attempt 3)
+  [transient] ServerError after 9.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.5s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #219 (attempt 4)
+  [transient] ServerError after 1.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.4s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #220 (attempt 5)
+  [ok]   2.7s in=9086 cached=None out=109
+  [call] fixed turn 7 gemini-3.5-flash-lite request #221
+  [ok]   2.8s in=9803 cached=6024 out=142
+  [call] fixed turn 8 gemini-3.5-flash-lite request #222
+  [transient] ServerError after 1.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.2s
+  [call] fixed turn 8 gemini-3.5-flash-lite request #223 (attempt 2)
+  [ok]   2.4s in=10263 cached=8030 out=138
+fixed    session 05  status=ok in=116131 cached= 60415 ( 52.0%) out= 3937 tools=7 err=1 cost_usd=0.02837 trace_id=a75f37894a2b4f408796700f3ea33e80
+  [call] baseline turn 1 gemini-3.5-flash-lite request #224
+  [ok]   5.7s in=5132 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #225
+  [ok]   5.6s in=5470 cached=None out=70
+  [call] baseline turn 1 gemini-3.5-flash-lite request #226
+  [transient] ServerError after 118.4s: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':; retry 1/5 in 2.6s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #227 (attempt 2)
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.1s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #228 (attempt 3)
+  [transient] ServerError after 0.2s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.8s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #229 (attempt 4)
+  [transient] ServerError after 0.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 4/5 in 16.1s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #230 (attempt 5)
+  [ok]   8.3s in=6078 cached=None out=111
+  [call] baseline turn 2 gemini-3.5-flash-lite request #231
+  [ok]   2.4s in=6265 cached=None out=100
+  [call] baseline turn 3 gemini-3.5-flash-lite request #232
+  [ok]   0.9s in=6481 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #233
+  [transient] ServerError after 1.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 3.0s
+  [call] baseline turn 3 gemini-3.5-flash-lite request #234 (attempt 2)
+  [ok]   2.2s in=6731 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #235
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.9s
+  [call] baseline turn 3 gemini-3.5-flash-lite request #236 (attempt 2)
+  [ok]   1.9s in=6883 cached=None out=78
+  [call] baseline turn 3 gemini-3.5-flash-lite request #237
+  [ok]   1.7s in=7333 cached=None out=119
+  [call] baseline turn 4 gemini-3.5-flash-lite request #238
+  [ok]   4.4s in=7608 cached=None out=49
+  [call] baseline turn 5 gemini-3.5-flash-lite request #239
+  [ok]   1.8s in=7768 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #240
+  [transient] ServerError after 0.8s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.8s
+  [call] baseline turn 5 gemini-3.5-flash-lite request #241 (attempt 2)
+  [transient] ServerError after 1.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.3s
+  [call] baseline turn 5 gemini-3.5-flash-lite request #242 (attempt 3)
+  [ok]   21.3s in=7856 cached=None out=38
+  [call] baseline turn 6 gemini-3.5-flash-lite request #243
+  [ok]   0.6s in=7994 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #244
+  [ok]   4.0s in=8223 cached=None out=103
+  [call] baseline turn 7 gemini-3.5-flash-lite request #245
+  [ok]   2.5s in=8673 cached=None out=187
+  [call] baseline turn 8 gemini-3.5-flash-lite request #246
+  [ok]   6.2s in=9053 cached=None out=160
+baseline session 06  status=ok in=107548 cached=     0 (  0.0%) out= 3267 tools=7 err=1 cost_usd=0.04043 trace_id=5d3e573625e74045a7729a8ba41909fe
+  [call] fixed turn 1 gemini-3.5-flash-lite request #247
+  [ok]   9.3s in=5146 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #248
+  [ok]   3.6s in=5485 cached=None out=71
+  [call] fixed turn 1 gemini-3.5-flash-lite request #249
+  [ok]   10.0s in=6417 cached=4050 out=125
+  [call] fixed turn 2 gemini-3.5-flash-lite request #250
+  [ok]   7.2s in=6773 cached=4045 out=109
+  [call] fixed turn 3 gemini-3.5-flash-lite request #251
+  [ok]   13.5s in=7119 cached=4041 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #252
+  [transient] ServerError after 1.0s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.7s
+  [call] fixed turn 3 gemini-3.5-flash-lite request #253 (attempt 2)
+  [ok]   19.1s in=7441 cached=None out=50
+  [call] fixed turn 3 gemini-3.5-flash-lite request #254
+  [ok]   8.0s in=7595 cached=4034 out=77
+  [call] fixed turn 3 gemini-3.5-flash-lite request #255
+  [transient] ServerError after 13.7s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.3s
+  [call] fixed turn 3 gemini-3.5-flash-lite request #256 (attempt 2)
+  [ok]   3.4s in=7942 cached=4032 out=160
+  [call] fixed turn 4 gemini-3.5-flash-lite request #257
+  [ok]   5.1s in=8363 cached=6044 out=50
+  [call] fixed turn 5 gemini-3.5-flash-lite request #258
+  [ok]   2.8s in=8697 cached=None out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #259
+  [transient] ServerError after 6.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.0s
+  [call] fixed turn 5 gemini-3.5-flash-lite request #260 (attempt 2)
+  [ok]   1.9s in=8787 cached=6034 out=38
+  [call] fixed turn 6 gemini-3.5-flash-lite request #261
+  [ok]   0.9s in=9030 cached=6029 out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #262
+  [ok]   3.4s in=9259 cached=6025 out=115
+  [call] fixed turn 7 gemini-3.5-flash-lite request #263
+  [ok]   3.9s in=9939 cached=6026 out=120
+  [call] fixed turn 8 gemini-3.5-flash-lite request #264
+  [ok]   1.8s in=10369 cached=8032 out=173
+fixed    session 06  status=ok in=118362 cached= 58392 ( 49.3%) out= 4095 tools=7 err=1 cost_usd=0.02998 trace_id=a73a76ed5a7043659222f3188cdf716b
+  [call] baseline turn 1 gemini-3.5-flash-lite request #265
+  [ok]   3.4s in=5132 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #266
+  [ok]   7.2s in=5477 cached=None out=71
+  [call] baseline turn 1 gemini-3.5-flash-lite request #267
+  [ok]   2.1s in=6110 cached=None out=101
+  [call] baseline turn 2 gemini-3.5-flash-lite request #268
+  [ok]   7.8s in=6366 cached=None out=112
+  [call] baseline turn 3 gemini-3.5-flash-lite request #269
+  [ok]   0.8s in=6608 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #270
+  [ok]   2.9s in=6906 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #271
+  [transient] ServerError after 0.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.9s
+  [call] baseline turn 3 gemini-3.5-flash-lite request #272 (attempt 2)
+  [ok]   6.9s in=7059 cached=None out=75
+  [call] baseline turn 3 gemini-3.5-flash-lite request #273
+  [ok]   4.1s in=7454 cached=None out=91
+  [call] baseline turn 4 gemini-3.5-flash-lite request #274
+  [ok]   2.2s in=7694 cached=None out=47
+  [call] baseline turn 5 gemini-3.5-flash-lite request #275
+  [ok]   4.3s in=7851 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #276
+  [ok]   5.6s in=7953 cached=None out=38
+  [call] baseline turn 6 gemini-3.5-flash-lite request #277
+  [ok]   0.9s in=8082 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #278
+  [ok]   5.8s in=8318 cached=None out=107
+  [call] baseline turn 7 gemini-3.5-flash-lite request #279
+  [ok]   12.0s in=8673 cached=None out=152
+  [call] baseline turn 8 gemini-3.5-flash-lite request #280
+  [ok]   21.8s in=9037 cached=None out=167
+baseline session 07  status=ok in=108720 cached=     0 (  0.0%) out= 3330 tools=7 err=1 cost_usd=0.04094 trace_id=444925e5e79f48f8b0726937829d2a9f
+  [call] fixed turn 1 gemini-3.5-flash-lite request #281
+  [ok]   3.7s in=5145 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #282
+  [ok]   2.9s in=5484 cached=2025 out=70
+  [call] fixed turn 1 gemini-3.5-flash-lite request #283
+  [ok]   2.6s in=6146 cached=4048 out=102
+  [call] fixed turn 2 gemini-3.5-flash-lite request #284
+  [ok]   2.7s in=6413 cached=4043 out=97
+  [call] fixed turn 3 gemini-3.5-flash-lite request #285
+  [ok]   2.4s in=6806 cached=4039 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #286
+  [ok]   2.9s in=7095 cached=4035 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #287
+  [ok]   3.0s in=7248 cached=4031 out=74
+  [call] fixed turn 3 gemini-3.5-flash-lite request #288
+  [ok]   3.4s in=7570 cached=4028 out=117
+  [call] fixed turn 4 gemini-3.5-flash-lite request #289
+  [ok]   2.5s in=7864 cached=4025 out=134
+  [call] fixed turn 5 gemini-3.5-flash-lite request #290
+  [ok]   1.6s in=8244 cached=6034 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #291
+  [ok]   4.5s in=8336 cached=6028 out=39
+  [call] fixed turn 6 gemini-3.5-flash-lite request #292
+  [transient] ServerError after 2.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.4s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #293 (attempt 2)
+  [transient] ServerError after 0.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.3s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #294 (attempt 3)
+  [ok]   4.5s in=8601 cached=None out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #295
+  [ok]   8.7s in=8841 cached=6020 out=80
+  [call] fixed turn 7 gemini-3.5-flash-lite request #296
+  [ok]   3.6s in=9412 cached=None out=179
+  [call] fixed turn 8 gemini-3.5-flash-lite request #297
+  [ok]   6.7s in=9836 cached=6017 out=170
+fixed    session 07  status=ok in=113041 cached= 54373 ( 48.1%) out= 3478 tools=7 err=1 cost_usd=0.02793 trace_id=c7c805cdbe6e45c2913dd1c353c3c132
+  [call] baseline turn 1 gemini-3.5-flash-lite request #298
+  [ok]   2.4s in=5134 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #299
+  [ok]   5.5s in=5491 cached=None out=70
+  [call] baseline turn 1 gemini-3.5-flash-lite request #300
+  [ok]   5.6s in=6066 cached=None out=102
+  [call] baseline turn 2 gemini-3.5-flash-lite request #301
+  [ok]   2.5s in=6289 cached=None out=88
+  [call] baseline turn 3 gemini-3.5-flash-lite request #302
+  [transient] ServerError after 0.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.6s
+  [call] baseline turn 3 gemini-3.5-flash-lite request #303 (attempt 2)
+  [transient] ServerError after 2.0s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.9s
+  [call] baseline turn 3 gemini-3.5-flash-lite request #304 (attempt 3)
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.7s
+  [call] baseline turn 3 gemini-3.5-flash-lite request #305 (attempt 4)
+  [ok]   6.1s in=6516 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #306
+  [ok]   4.0s in=6784 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #307
+  [ok]   5.6s in=7027 cached=None out=78
+  [call] baseline turn 3 gemini-3.5-flash-lite request #308
+  [ok]   2.3s in=7400 cached=None out=102
+  [call] baseline turn 4 gemini-3.5-flash-lite request #309
+  [transient] ServerError after 4.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.9s
+  [call] baseline turn 4 gemini-3.5-flash-lite request #310 (attempt 2)
+  [ok]   1.3s in=7608 cached=None out=45
+  [call] baseline turn 5 gemini-3.5-flash-lite request #311
+  [ok]   1.1s in=7796 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #312
+  [ok]   1.7s in=7883 cached=None out=38
+  [call] baseline turn 6 gemini-3.5-flash-lite request #313
+  [ok]   0.7s in=8017 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #314
+  [ok]   1.5s in=8254 cached=None out=81
+  [call] baseline turn 7 gemini-3.5-flash-lite request #315
+  [transient] ServerError after 3.1s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.2s
+  [call] baseline turn 7 gemini-3.5-flash-lite request #316 (attempt 2)
+  [transient] ServerError after 5.7s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.9s
+  [call] baseline turn 7 gemini-3.5-flash-lite request #317 (attempt 3)
+  [ok]   6.5s in=8600 cached=6008 out=147
+  [call] baseline turn 8 gemini-3.5-flash-lite request #318
+  [transient] ServerError after 0.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.4s
+  [call] baseline turn 8 gemini-3.5-flash-lite request #319 (attempt 2)
+  [transient] ServerError after 1.3s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.5s
+  [call] baseline turn 8 gemini-3.5-flash-lite request #320 (attempt 3)
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 3/5 in 8.6s
+  [call] baseline turn 8 gemini-3.5-flash-lite request #321 (attempt 4)
+  [ok]   1.4s in=8935 cached=None out=144
+baseline session 08  status=ok in=107800 cached=  6008 (  5.6%) out= 3111 tools=7 err=1 cost_usd=0.03850 trace_id=09dd90a1fcb14a9bb14bfd495ad52d88
+  [call] fixed turn 1 gemini-3.5-flash-lite request #322
+  [ok]   3.0s in=5145 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #323
+  [transient] ServerError after 3.9s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.3s
+  [call] fixed turn 1 gemini-3.5-flash-lite request #324 (attempt 2)
+  [ok]   4.1s in=5526 cached=2025 out=71
+  [call] fixed turn 1 gemini-3.5-flash-lite request #325
+  [ok]   2.0s in=6296 cached=4049 out=112
+  [call] fixed turn 2 gemini-3.5-flash-lite request #326
+  [ok]   1.3s in=6680 cached=4045 out=93
+  [call] fixed turn 3 gemini-3.5-flash-lite request #327
+  [ok]   2.9s in=7006 cached=4040 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #328
+  [ok]   2.2s in=7312 cached=4037 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #329
+  [ok]   1.6s in=7484 cached=4033 out=77
+  [call] fixed turn 3 gemini-3.5-flash-lite request #330
+  [ok]   3.6s in=7822 cached=4031 out=95
+  [call] fixed turn 4 gemini-3.5-flash-lite request #331
+  [ok]   5.4s in=8139 cached=6041 out=43
+  [call] fixed turn 5 gemini-3.5-flash-lite request #332
+  [ok]   3.2s in=8439 cached=6036 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #333
+  [transient] ServerError after 0.4s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.7s
+  [call] fixed turn 5 gemini-3.5-flash-lite request #334 (attempt 2)
+  [ok]   7.2s in=8575 cached=6031 out=31
+  [call] fixed turn 6 gemini-3.5-flash-lite request #335
+  [ok]   4.2s in=8766 cached=None out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #336
+  [ok]   11.1s in=9006 cached=6022 out=112
+  [call] fixed turn 7 gemini-3.5-flash-lite request #337
+  [ok]   5.3s in=9713 cached=6023 out=155
+  [call] fixed turn 8 gemini-3.5-flash-lite request #338
+  [ok]   11.8s in=10294 cached=8031 out=122
+fixed    session 08  status=ok in=116203 cached= 64444 ( 55.5%) out= 3839 tools=7 err=1 cost_usd=0.02706 trace_id=d203c2c099464f59bb70baf02211b03e
+  [call] baseline turn 1 gemini-3.5-flash-lite request #339
+  [ok]   3.8s in=5134 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #340
+  [transient] ServerError after 0.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.5s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #341 (attempt 2)
+  [ok]   12.9s in=5528 cached=None out=80
+  [call] baseline turn 1 gemini-3.5-flash-lite request #342
+  [transient] ServerError after 0.8s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.5s
+  [call] baseline turn 1 gemini-3.5-flash-lite request #343 (attempt 2)
+  [ok]   2.3s in=6106 cached=None out=104
+  [call] baseline turn 2 gemini-3.5-flash-lite request #344
+  [ok]   6.2s in=6326 cached=None out=96
+  [call] baseline turn 3 gemini-3.5-flash-lite request #345
+  [ok]   1.4s in=6551 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #346
+  [ok]   4.5s in=6884 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #347
+  [ok]   4.2s in=7037 cached=None out=75
+  [call] baseline turn 3 gemini-3.5-flash-lite request #348
+  [transient] ServerError after 1.1s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.4s
+  [call] baseline turn 3 gemini-3.5-flash-lite request #349 (attempt 2)
+  [ok]   7.7s in=7466 cached=None out=98
+  [call] baseline turn 4 gemini-3.5-flash-lite request #350
+  [ok]   2.2s in=7689 cached=None out=46
+  [call] baseline turn 5 gemini-3.5-flash-lite request #351
+  [ok]   4.8s in=7835 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #352
+  [ok]   3.9s in=7975 cached=None out=40
+  [call] baseline turn 6 gemini-3.5-flash-lite request #353
+  [transient] ServerError after 1.1s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.4s
+  [call] baseline turn 6 gemini-3.5-flash-lite request #354 (attempt 2)
+  [ok]   3.4s in=8104 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #355
+  [ok]   2.1s in=8345 cached=None out=259
+  [call] baseline turn 7 gemini-3.5-flash-lite request #356
+  [ok]   11.9s in=9063 cached=None out=127
+  [call] baseline turn 8 gemini-3.5-flash-lite request #357
+  [transient] ServerError after 0.6s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.5s
+  [call] baseline turn 8 gemini-3.5-flash-lite request #358 (attempt 2)
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 2/5 in 4.9s
+  [call] baseline turn 8 gemini-3.5-flash-lite request #359 (attempt 3)
+  [ok]   9.9s in=9400 cached=None out=175
+baseline session 09  status=ok in=109443 cached=     0 (  0.0%) out= 3724 tools=7 err=1 cost_usd=0.04214 trace_id=5a467a3cf31b4933955c5c510d458b6e
+  [call] fixed turn 1 gemini-3.5-flash-lite request #360
+  [ok]   3.7s in=5145 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #361
+  [ok]   6.1s in=5515 cached=2025 out=70
+  [call] fixed turn 1 gemini-3.5-flash-lite request #362
+  [ok]   9.8s in=6131 cached=4048 out=91
+  [call] fixed turn 2 gemini-3.5-flash-lite request #363
+  [ok]   5.4s in=6454 cached=4043 out=94
+  [call] fixed turn 3 gemini-3.5-flash-lite request #364
+  [ok]   4.7s in=6806 cached=4039 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #365
+  [ok]   9.1s in=7121 cached=4035 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #366
+  [ok]   7.3s in=7274 cached=4031 out=71
+  [call] fixed turn 3 gemini-3.5-flash-lite request #367
+  [ok]   6.5s in=7615 cached=4029 out=95
+  [call] fixed turn 4 gemini-3.5-flash-lite request #368
+  [ok]   4.1s in=8079 cached=6040 out=49
+  [call] fixed turn 5 gemini-3.5-flash-lite request #369
+  [ok]   3.3s in=8319 cached=6035 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #370
+  [ok]   4.5s in=8410 cached=6029 out=38
+  [call] fixed turn 6 gemini-3.5-flash-lite request #371
+  [ok]   5.9s in=8637 cached=6024 out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #372
+  [transient] ServerError after 9.1s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.0s
+  [call] fixed turn 6 gemini-3.5-flash-lite request #373 (attempt 2)
+  [ok]   4.0s in=8877 cached=6020 out=132
+  [call] fixed turn 7 gemini-3.5-flash-lite request #374
+  [ok]   1.8s in=9549 cached=6021 out=114
+  [call] fixed turn 8 gemini-3.5-flash-lite request #375
+  [ok]   3.2s in=9943 cached=6019 out=141
+fixed    session 09  status=ok in=113875 cached= 68438 ( 60.1%) out= 3632 tools=7 err=1 cost_usd=0.02476 trace_id=44bfbe15d01c4cc897d45ac2bd6ddc01
+
+wrote /workspace/sentry-challenge/cache-breaker/results/real/20261216-171059-full

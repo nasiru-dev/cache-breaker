@@ -1,0 +1,5 @@
+variant,session_idx,session_id,trace_id,turns,model_calls,input_tokens,cached_tokens,cache_write_tokens,output_tokens,reasoning_tokens,cached_ratio,latency_ms,retries_429,tool_calls,tool_errors,cost_usd,status,attempt,failed_at_turn,error,retries_transient,retry_wait_s
+baseline,0,cb-baseline-00-1dad0c10,04ba4bd6f2fc444bb596b459dd89867a,8,15,110224,0,0,3617,2537,0.0,110985.5,0,7,1,0.0421097,ok,1,,,0,0.0
+fixed,0,cb-fixed-00-51c408c1,62c8a841d374466bb41184a6b560bb92,8,15,112925,56302,0,3560,2418,0.4986,121499.9,0,7,1,0.02757596,ok,1,,,3,9.7
+baseline,1,cb-baseline-01-621e0caf,1e86981a3d3546a48556bfafe72a497b,8,15,109528,6015,0,3751,2603,0.0549,93844.6,0,7,1,0.04061185,ok,1,,,0,0.0
+fixed,1,cb-fixed-01-0f6fbb97,2dd4302252a04d6bbb53c66fce2f80f1,6,13,87053,44255,0,1649,896,0.5084,73798.7,0,7,1,0.01828955,failed,1,7,DailyQuotaExhausted: 2,0,0.0

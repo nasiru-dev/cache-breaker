@@ -92,12 +92,19 @@ def check_session(s: dict, calls: list[dict], tool_calls: list[dict], events: li
         "token_matches": matched, "token_mismatches": mism,
         "conversation_ids": convs, "environments": envs,
         "providers": sorted({r.get("gen_ai.provider.name") for r in chat}), "models": sorted({r.get("gen_ai.request.model") for r in chat_ok}),
-        "sentry_cost_usd": round(sentry_cost, 8), "our_cost_usd": round(s["cost_usd"], 8),
+        "sentry_cost_usd": round(sentry_cost, 8),
+        "our_cost_usd": round(sum(c["cost_usd"] for c in my_calls.values()), 8),
     }
+    failed = s.get("status", "ok") != "ok"
+    # a failed session ends with one more error chat span than retries: the final attempt that was not retried
+    # events without wait_s (e.g. the daily-quota 429) were not retried: that call IS the final error span
+    retried = [e for e in my_retries if e.get("wait_s") is not None]
+    expected_err = len(retried) + (1 if failed else 0)
+    res["chat_error_spans_expected"] = expected_err
     ok = (not mism and matched == len(my_calls) and len(tools) == len(my_tools)
           and res["tool_error_spans"] == res["tool_errors_expected"]
-          and convs == [s["session_id"]] and envs == [s["variant"]] and abs(sentry_cost - s["cost_usd"]) < 1e-6
-          and len(chat_err) == len(my_retries))
+          and convs == [s["session_id"]] and envs == [s["variant"]] and abs(sentry_cost - res["our_cost_usd"]) < 1e-6
+          and len(chat_err) == expected_err)
     if s.get("status", "ok") == "ok":
         ok = ok and len(inv) == turns_done == 8
     res["ok"] = bool(ok)
@@ -113,7 +120,7 @@ def main() -> None:
         r = check_session(s, data["calls"], data["tool_calls"], events)
         out.append(r)
         print(("OK  " if r["ok"] else "FAIL"), r["variant"], r["session_id"], r["trace_id"], f"spans={r['spans_found']}",
-              f"invoke_agent={r['invoke_agent']} chat_ok={r['chat_ok']}/{r['calls_expected']} chat_err={r['chat_error_spans']}/retries={r['retries_recorded']}",
+              f"invoke_agent={r['invoke_agent']} chat_ok={r['chat_ok']}/{r['calls_expected']} chat_err={r['chat_error_spans']}/expected={r['chat_error_spans_expected']}",
               f"tools={r['execute_tool']}/{r['tools_expected']} tool_err={r['tool_error_spans']}/{r['tool_errors_expected']}",
               f"tokens_match={r['token_matches']}/{r['calls_expected']} cost sentry={r['sentry_cost_usd']:.6f} ours={r['our_cost_usd']:.6f}",
               f"env={r['environments']} conv_ok={r['conversation_ids'] == [r['session_id']]}", flush=True)
@@ -124,11 +131,11 @@ def main() -> None:
     n_ok = sum(r["ok"] for r in out)
     L = ["# Sentry span check (spans dataset, queried via the Sentry API)", "",
          f"{n_ok}/{len(out)} sessions passed all checks.", "",
-         "| Variant | Status | Trace | invoke_agent | chat ok / calls | chat error spans / retries | tools | tool errors | token match | Sentry gen_ai.cost (USD) | our cost (USD) | OK |",
+         "| Variant | Status | Trace | invoke_agent | chat ok / calls | chat error spans / expected (retries + final failure) | tools | tool errors | token match | Sentry gen_ai.cost (USD) | our cost (USD) | OK |",
          "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for r in out:
         L.append(f"| {r['variant']} | {r['status']} | {r['trace_id']} | {r['invoke_agent']} | {r['chat_ok']}/{r['calls_expected']} | "
-                 f"{r['chat_error_spans']}/{r['retries_recorded']} | {r['execute_tool']}/{r['tools_expected']} | {r['tool_error_spans']}/{r['tool_errors_expected']} | "
+                 f"{r['chat_error_spans']}/{r['chat_error_spans_expected']} | {r['execute_tool']}/{r['tools_expected']} | {r['tool_error_spans']}/{r['tool_errors_expected']} | "
                  f"{r['token_matches']}/{r['calls_expected']} | {r['sentry_cost_usd']:.6f} | {r['our_cost_usd']:.6f} | {'yes' if r['ok'] else 'NO'} |")
     (run_dir / "sentry_check.md").write_text("\n".join(L) + "\n")
     print(f"\n{n_ok}/{len(out)} sessions passed; wrote {run_dir}/sentry_check.md")

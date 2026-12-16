@@ -96,7 +96,14 @@ def build(run_dir: Path) -> Path:
     for s in all_sessions:
         s.setdefault("status", "ok")
     mock = meta["mock"]
-    ok_ids = {s["session_id"] for s in all_sessions if s["status"] == "ok"}
+    ok = [s for s in all_sessions if s["status"] == "ok"]
+    # Headline numbers use complete pairs only: session indexes where BOTH variants completed,
+    # so N is equal per variant. Completed sessions without a partner are listed but not counted.
+    idx_by_v = {v: {s["session_idx"] for s in ok if s["variant"] == v} for v in ("baseline", "fixed")}
+    both = idx_by_v["baseline"] & idx_by_v["fixed"]
+    paired = len({s["variant"] for s in ok}) == 2
+    ok_ids = {s["session_id"] for s in ok if (s["session_idx"] in both or not paired)}
+    unpaired = [s for s in ok if s["session_id"] not in ok_ids]
     sessions = [s for s in all_sessions if s["session_id"] in ok_ids]
     turns = [t for t in all_turns if t["session_id"] in ok_ids]
     calls = [c for c in all_calls if c["session_id"] in ok_ids]
@@ -184,7 +191,7 @@ def build(run_dir: Path) -> Path:
     L += [f"# Cache Breaker results: baseline vs fixed{tag}", "",
           f"- Run: `{meta['run_id']}` ({meta['data_kind']}), {meta.get('started_utc')} to {meta.get('finished_utc')} (UTC)",
           f"- Model: `{meta['model']}`, temperature {meta['temperature']}, thinking_level {meta.get('thinking_level')}; target {meta['sessions_per_variant']} sessions x {meta['turns_per_session']} turns per variant, variants alternated B, F, B, F",
-          f"- Completed sessions used for the metrics below: {ntxt}. Sessions attempted: {len(all_sessions)} (failed: {sum(1 for s in all_sessions if s['status'] != 'ok')})",
+          f"- Sessions used for the metrics below (complete baseline/fixed pairs only): {ntxt}. Sessions attempted: {len(all_sessions)} (failed: {sum(1 for s in all_sessions if s['status'] != 'ok')}; completed but unpaired, excluded: {len(unpaired)})",
           f"- Static handbook: {meta['handbook_tokens_o200k']} tokens (o200k_base)",
           f"- Sentry: mode {meta['sentry_mode']}, environments {meta['sentry_environments']}, release `{meta['release']}`",
           f"- Prices: {meta['pricing_source']} (fetched {meta['pricing_fetched_on']}); cost = equivalent paid Standard-tier cost (the run itself used the free tier)",
@@ -255,6 +262,7 @@ def build(run_dir: Path) -> Path:
     out.write_text("\n".join(L))
     (run_dir / "summary.json").write_text(json.dumps({"mock": mock, "summary": summ,
                                                        "sessions_attempted": len(all_sessions),
+                                                       "sessions_unpaired_excluded": [x["session_id"] for x in unpaired],
                                                        "sessions_failed": [s["session_id"] for s in all_sessions if s["status"] != "ok"]}, indent=2))
     return out
 

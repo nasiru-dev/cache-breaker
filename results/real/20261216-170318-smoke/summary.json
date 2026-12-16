@@ -45,5 +45,6 @@
     }
   },
   "sessions_attempted": 2,
+  "sessions_unpaired_excluded": [],
   "sessions_failed": []
 }

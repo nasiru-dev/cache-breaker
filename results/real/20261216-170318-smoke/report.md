@@ -2,7 +2,7 @@
 
 - Run: `20261216-170318-smoke` (REAL (Google Gemini API)), 2026-12-16T16:03:18+00:00 to 2026-12-16T16:05:09+00:00 (UTC)
 - Model: `gemini-3.5-flash-lite`, temperature 0.2, thinking_level low; target 1 sessions x 8 turns per variant, variants alternated B, F, B, F
-- Completed sessions used for the metrics below: baseline n=1, fixed n=1. Sessions attempted: 2 (failed: 0)
+- Sessions used for the metrics below (complete baseline/fixed pairs only): baseline n=1, fixed n=1. Sessions attempted: 2 (failed: 0; completed but unpaired, excluded: 0)
 - Static handbook: 4295 tokens (o200k_base)
 - Sentry: mode real, environments {'baseline': 'baseline', 'fixed': 'fixed'}, release `cache-breaker@0.1.0`
 - Prices: https://ai.google.dev/gemini-api/docs/pricing (fetched 2026-12-16); cost = equivalent paid Standard-tier cost (the run itself used the free tier)

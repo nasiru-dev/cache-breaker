@@ -1,0 +1,62 @@
+{
+  "mock": false,
+  "summary": {
+    "baseline": {
+      "sessions": 9,
+      "turns": 72,
+      "model_calls": 135,
+      "input_tokens_total": 997466,
+      "cached_tokens_total": 6008,
+      "uncached_input_total": 991458,
+      "output_tokens_total": 33426,
+      "cached_ratio": 0.00602326294831102,
+      "cached_ratio_turns_2plus": 0.007096814583906721,
+      "calls_with_cache_hit": 1,
+      "cost_total": 0.38118264,
+      "cost_per_session": 0.04235362666666667,
+      "cost_per_session_sd": 0.0030723377441127784,
+      "call_latency_mean_ms": 3746.3703703703704,
+      "call_latency_p50_ms": 2195.5,
+      "call_latency_p95_ms": 10553.45,
+      "session_wall_s_mean": 119.99378888888889,
+      "tool_calls_total": 63,
+      "tool_errors_total": 9
+    },
+    "fixed": {
+      "sessions": 9,
+      "turns": 72,
+      "model_calls": 135,
+      "input_tokens_total": 1033769,
+      "cached_tokens_total": 565722,
+      "uncached_input_total": 468047,
+      "output_tokens_total": 33284,
+      "cached_ratio": 0.5472421788620089,
+      "cached_ratio_turns_2plus": 0.5862398113613948,
+      "calls_with_cache_hit": 116,
+      "cost_total": 0.24059576,
+      "cost_per_session": 0.026732862222222223,
+      "cost_per_session_sd": 0.0018959412816051153,
+      "call_latency_mean_ms": 3683.288148148148,
+      "call_latency_p50_ms": 2863.6,
+      "call_latency_p95_ms": 9853.94,
+      "session_wall_s_mean": 112.5143,
+      "tool_calls_total": 63,
+      "tool_errors_total": 9
+    }
+  },
+  "sessions_attempted": 28,
+  "sessions_unpaired_excluded": [
+    "cb-baseline-03-a1bf3bb5",
+    "cb-baseline-01-621e0caf"
+  ],
+  "sessions_failed": [
+    "cb-fixed-03-da01e231",
+    "cb-fixed-03-e1069f36",
+    "cb-baseline-04-8924d861",
+    "cb-baseline-04-ca722241",
+    "cb-fixed-04-7782e956",
+    "cb-fixed-04-375f0e2c",
+    "cb-fixed-05-c4feb241",
+    "cb-fixed-01-0f6fbb97"
+  ]
+}

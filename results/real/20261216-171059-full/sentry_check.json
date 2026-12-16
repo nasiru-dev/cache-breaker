@@ -1,0 +1,804 @@
+[
+  {
+    "session_id": "cb-baseline-00-be0668b1",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "d5f6fd99f2914d259abde86eb5a687a3",
+    "spans_found": 30,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 0,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-00-be0668b1"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.0397184,
+    "our_cost_usd": 0.0397184,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-00-71b6abdc",
+    "variant": "fixed",
+    "status": "ok",
+    "trace_id": "c29fdaf2dd2d42efa83d22039e446450",
+    "spans_found": 30,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 0,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-00-71b6abdc"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.02504082,
+    "our_cost_usd": 0.02504082,
+    "ok": true
+  },
+  {
+    "session_id": "cb-baseline-01-b9f69094",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "8b3c79653b2e4712972dcdcb325ce389",
+    "spans_found": 30,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 0,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-01-b9f69094"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.0448875,
+    "our_cost_usd": 0.0448875,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-01-6625b515",
+    "variant": "fixed",
+    "status": "ok",
+    "trace_id": "141566e0e08340548561e5e71c825ad8",
+    "spans_found": 30,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 0,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-01-6625b515"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.02518613,
+    "our_cost_usd": 0.02518613,
+    "ok": true
+  },
+  {
+    "session_id": "cb-baseline-02-595f8c83",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "4908e20dde87409f8df5c02de130d245",
+    "spans_found": 30,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 0,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-02-595f8c83"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.0438353,
+    "our_cost_usd": 0.0438353,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-02-906074b2",
+    "variant": "fixed",
+    "status": "ok",
+    "trace_id": "cbffde519fb74af780becdfc1b041ec2",
+    "spans_found": 30,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 0,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-02-906074b2"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.02469349,
+    "our_cost_usd": 0.02469349,
+    "ok": true
+  },
+  {
+    "session_id": "cb-baseline-03-a1bf3bb5",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "467a7856cae5487f8e034ba84a23b63a",
+    "spans_found": 30,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 0,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-03-a1bf3bb5"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.0415896,
+    "our_cost_usd": 0.0415896,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-03-da01e231",
+    "variant": "fixed",
+    "status": "failed",
+    "trace_id": "4fe9cac77014403b8fceba2aef2746e7",
+    "spans_found": 13,
+    "invoke_agent": 2,
+    "turns_expected": ">=1",
+    "chat_ok": 3,
+    "calls_expected": 3,
+    "chat_error_spans": 6,
+    "retries_recorded": 5,
+    "execute_tool": 2,
+    "tools_expected": 2,
+    "tool_error_spans": 0,
+    "tool_errors_expected": 0,
+    "token_matches": 3,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-03-da01e231"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.00579366,
+    "our_cost_usd": 0.00579366,
+    "ok": false
+  },
+  {
+    "session_id": "cb-fixed-03-e1069f36",
+    "variant": "fixed",
+    "status": "failed",
+    "trace_id": "adb1017a8a884b8abff59cbc886fbeb1",
+    "spans_found": 7,
+    "invoke_agent": 1,
+    "turns_expected": ">=0",
+    "chat_ok": 0,
+    "calls_expected": 0,
+    "chat_error_spans": 6,
+    "retries_recorded": 5,
+    "execute_tool": 0,
+    "tools_expected": 0,
+    "tool_error_spans": 0,
+    "tool_errors_expected": 0,
+    "token_matches": 0,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-03-e1069f36"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [],
+    "sentry_cost_usd": 0,
+    "our_cost_usd": 0,
+    "ok": false
+  },
+  {
+    "session_id": "cb-baseline-04-8924d861",
+    "variant": "baseline",
+    "status": "failed",
+    "trace_id": "925eac46649a426fbaea187e6c2a9240",
+    "spans_found": 9,
+    "invoke_agent": 1,
+    "turns_expected": ">=1",
+    "chat_ok": 1,
+    "calls_expected": 1,
+    "chat_error_spans": 6,
+    "retries_recorded": 5,
+    "execute_tool": 1,
+    "tools_expected": 1,
+    "tool_error_spans": 0,
+    "tool_errors_expected": 0,
+    "token_matches": 1,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-04-8924d861"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.0016821,
+    "our_cost_usd": 0,
+    "ok": false
+  },
+  {
+    "session_id": "cb-baseline-04-ca722241",
+    "variant": "baseline",
+    "status": "failed",
+    "trace_id": "736a2cdfceba4a40a0f2e443241c0f67",
+    "spans_found": 7,
+    "invoke_agent": 1,
+    "turns_expected": ">=0",
+    "chat_ok": 0,
+    "calls_expected": 0,
+    "chat_error_spans": 6,
+    "retries_recorded": 5,
+    "execute_tool": 0,
+    "tools_expected": 0,
+    "tool_error_spans": 0,
+    "tool_errors_expected": 0,
+    "token_matches": 0,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-04-ca722241"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [],
+    "sentry_cost_usd": 0,
+    "our_cost_usd": 0,
+    "ok": false
+  },
+  {
+    "session_id": "cb-fixed-04-7782e956",
+    "variant": "fixed",
+    "status": "failed",
+    "trace_id": "52697cfcdecf469faa1fb3a8f8466abc",
+    "spans_found": 7,
+    "invoke_agent": 1,
+    "turns_expected": ">=0",
+    "chat_ok": 0,
+    "calls_expected": 0,
+    "chat_error_spans": 6,
+    "retries_recorded": 5,
+    "execute_tool": 0,
+    "tools_expected": 0,
+    "tool_error_spans": 0,
+    "tool_errors_expected": 0,
+    "token_matches": 0,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-04-7782e956"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [],
+    "sentry_cost_usd": 0,
+    "our_cost_usd": 0,
+    "ok": false
+  },
+  {
+    "session_id": "cb-fixed-04-375f0e2c",
+    "variant": "fixed",
+    "status": "failed",
+    "trace_id": "ff00a5ca08db4a648ada335f698858cc",
+    "spans_found": 38,
+    "invoke_agent": 6,
+    "turns_expected": ">=6",
+    "chat_ok": 12,
+    "calls_expected": 12,
+    "chat_error_spans": 13,
+    "retries_recorded": 12,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 12,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-04-375f0e2c"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.02010634,
+    "our_cost_usd": 0.01881731,
+    "ok": false
+  },
+  {
+    "session_id": "cb-baseline-05-4af6cdf3",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "c4d057cb9c4c46098e74299c793b739b",
+    "spans_found": 30,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 0,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-05-4af6cdf3"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.0486206,
+    "our_cost_usd": 0.0486206,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-05-c4feb241",
+    "variant": "fixed",
+    "status": "failed",
+    "trace_id": "e663761f387548d5989f98404e46cf3e",
+    "spans_found": 23,
+    "invoke_agent": 4,
+    "turns_expected": ">=3",
+    "chat_ok": 8,
+    "calls_expected": 8,
+    "chat_error_spans": 6,
+    "retries_recorded": 5,
+    "execute_tool": 5,
+    "tools_expected": 5,
+    "tool_error_spans": 0,
+    "tool_errors_expected": 0,
+    "token_matches": 8,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-05-c4feb241"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.01505949,
+    "our_cost_usd": 0.01505949,
+    "ok": false
+  },
+  {
+    "session_id": "cb-fixed-05-bef0c314",
+    "variant": "fixed",
+    "status": "ok",
+    "trace_id": "a75f37894a2b4f408796700f3ea33e80",
+    "spans_found": 45,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 15,
+    "retries_recorded": 15,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-05-bef0c314"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.02836975,
+    "our_cost_usd": 0.02836975,
+    "ok": true
+  },
+  {
+    "session_id": "cb-baseline-06-3854f97b",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "5d3e573625e74045a7729a8ba41909fe",
+    "spans_found": 38,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 8,
+    "retries_recorded": 8,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-06-3854f97b"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.0404319,
+    "our_cost_usd": 0.0404319,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-06-bc76b190",
+    "variant": "fixed",
+    "status": "ok",
+    "trace_id": "a73a76ed5a7043659222f3188cdf716b",
+    "spans_found": 33,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 3,
+    "retries_recorded": 3,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-06-bc76b190"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.02998026,
+    "our_cost_usd": 0.02998026,
+    "ok": true
+  },
+  {
+    "session_id": "cb-baseline-07-9cb153d6",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "444925e5e79f48f8b0726937829d2a9f",
+    "spans_found": 31,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 1,
+    "retries_recorded": 1,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-07-9cb153d6"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.040941,
+    "our_cost_usd": 0.040941,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-07-b09a6ce7",
+    "variant": "fixed",
+    "status": "ok",
+    "trace_id": "c7c805cdbe6e45c2913dd1c353c3c132",
+    "spans_found": 32,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 2,
+    "retries_recorded": 2,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-07-b09a6ce7"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.02792659,
+    "our_cost_usd": 0.02792659,
+    "ok": true
+  },
+  {
+    "session_id": "cb-baseline-08-0df3c430",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "09dd90a1fcb14a9bb14bfd495ad52d88",
+    "spans_found": 39,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 9,
+    "retries_recorded": 9,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-08-0df3c430"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.03849534,
+    "our_cost_usd": 0.03849534,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-08-be2aa83d",
+    "variant": "fixed",
+    "status": "ok",
+    "trace_id": "d203c2c099464f59bb70baf02211b03e",
+    "spans_found": 32,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 2,
+    "retries_recorded": 2,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-fixed-08-be2aa83d"
+    ],
+    "environments": [
+      "fixed"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.02705852,
+    "our_cost_usd": 0.02705852,
+    "ok": true
+  },
+  {
+    "session_id": "cb-baseline-09-8518986d",
+    "variant": "baseline",
+    "status": "ok",
+    "trace_id": "5a467a3cf31b4933955c5c510d458b6e",
+    "spans_found": 36,
+    "invoke_agent": 8,
+    "turns_expected": 8,
+    "chat_ok": 15,
+    "calls_expected": 15,
+    "chat_error_spans": 6,
+    "retries_recorded": 6,
+    "execute_tool": 7,
+    "tools_expected": 7,
+    "tool_error_spans": 1,
+    "tool_errors_expected": 1,
+    "token_matches": 15,
+    "token_mismatches": [],
+    "conversation_ids": [
+      "cb-baseline-09-8518986d"
+    ],
+    "environments": [
+      "baseline"
+    ],
+    "providers": [
+      "gcp.gemini"
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "sentry_cost_usd": 0.0421429,
+    "our_cost_usd": 0.0421429,
+    "ok": true
+  },
+  {
+    "session_id": "cb-fixed-09-51c7688a",
+    "variant": "fixed",
+    "status": "ok",
+    "trace_id": "44bfbe15d01c4cc897d45ac2bd6ddc01",
+    "spans_found": 0,
+    "invoke_agent": 0,
+    "turns_expected": 8,
+    "chat_ok": 0,
+    "calls_expected": 15,
+    "chat_error_spans": 0,
+    "retries_recorded": 1,
+    "execute_tool": 0,
+    "tools_expected": 7,
+    "tool_error_spans": 0,
+    "tool_errors_expected": 1,
+    "token_matches": 0,
+    "token_mismatches": [],
+    "conversation_ids": [],
+    "environments": [],
+    "providers": [],
+    "models": [],
+    "sentry_cost_usd": 0,
+    "our_cost_usd": 0.02476424,
+    "ok": false
+  }
+]

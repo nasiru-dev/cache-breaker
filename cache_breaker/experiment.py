@@ -210,10 +210,11 @@ async def run_session_gemini(variant: str, session_idx: int, runner, model_name:
             root.set_attribute("cache_breaker.session_status", "failed")
             root.set_attribute("cache_breaker.error", error)
             print(f"  [session failed] {variant} {session_idx:02d} attempt {attempt} at turn {ctx.turn}: {error[:160]}", flush=True)
-        s_in = sum(x["input_tokens"] for x in turns)
-        s_cac = sum(x["cached_tokens"] for x in turns)
-        s_out = sum(x["output_tokens"] for x in turns)
-        s_cost = sum(x["cost_usd"] for x in turns)
+        # from every successful model call, so a failed session still shows what it consumed
+        s_in = sum(c.input_tokens for c in ctx.model_calls)
+        s_cac = sum(c.cached_tokens for c in ctx.model_calls)
+        s_out = sum(c.output_tokens for c in ctx.model_calls)
+        s_cost = sum(cost_usd(model_name, c.input_tokens, c.cached_tokens, c.output_tokens) for c in ctx.model_calls)
         root.set_attributes({
             "cache_breaker.input_tokens": s_in,
             "cache_breaker.cached_tokens": s_cac,
@@ -265,7 +266,7 @@ async def main_async(args) -> Path:
     gemini_runner = None
     if provider == "gemini":
         from .gemini_agent import GeminiRunner
-        gemini_runner = GeminiRunner(model_name, args.temperature, mock=mock, thinking_level=(None if args.thinking_level == "default" else args.thinking_level), pace_s=args.pace_s)
+        gemini_runner = GeminiRunner(model_name, args.temperature, mock=mock, thinking_level=(None if args.thinking_level == "default" else args.thinking_level), pace_s=args.pace_s, max_retries=args.max_retries)
     elif mock:
         from agents import set_tracing_disabled
 
@@ -400,6 +401,8 @@ def main() -> None:
     p.add_argument("--sentry", choices=["real", "local", "off"], default=None,
                    help="default: real for API runs, local (JSONL capture) for --mock")
     p.add_argument("--label", default="")
+    p.add_argument("--max-retries", type=int, default=int(os.environ.get("CB_MAX_RETRIES", 5)),
+                   help="retries per model call (429 and transient), each wait capped at 60 s")
     p.add_argument("--pace-s", type=float, default=float(os.environ.get("CB_PACE_S", 5.0)),
                    help="min seconds between Gemini request starts (5.0 = max 12 RPM; free tier allows 15)")
     asyncio.run(main_async(p.parse_args()))
