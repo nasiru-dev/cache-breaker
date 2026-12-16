@@ -67,6 +67,8 @@ class RateLimitStats:
         self.wait_s_429 = 0.0
         self.transient_retries = 0
         self.requests = 0
+        self.wait_s_transient = 0.0
+        self.pacing_wait_s = 0.0
         self.events: list[dict] = []
 
 
@@ -109,13 +111,16 @@ class GeminiRunner:
     """Holds the client and drives one conversation."""
 
     def __init__(self, model: str, temperature: float, mock: bool = False, max_retries: int = 5,
-                 thinking_level: str | None = None) -> None:
+                 thinking_level: str | None = None, pace_s: float = 0.0) -> None:
         self.model = model
         self.temperature = temperature
         self.thinking_level = thinking_level
         self.mock = mock
         self.max_retries = max_retries
         self.stats = RateLimitStats()
+        self.pace_s = pace_s
+        self._last_start = 0.0
+        self.last_call_retries = {}
         if mock:
             from .gemini_mock import MockGeminiModels
             self.models = MockGeminiModels(model)
@@ -145,8 +150,20 @@ class GeminiRunner:
         )
 
     def _generate(self, contents: list, config, ctx: SessionContext):
+        """One model call with pacing, a hard timeout and capped, logged retries.
+
+        Returns (response, latency_ms of the successful attempt only). Retry waits and pacing waits are
+        never included in latency; they are recorded in self.last_call_retries / self.stats instead."""
         attempt = 0
+        n_transient = n_429 = 0
+        wait_total = 0.0
         while True:
+            if self.pace_s and not self.mock:
+                gap = self._last_start + self.pace_s - time.monotonic()
+                if gap > 0:
+                    self.stats.pacing_wait_s += gap
+                    time.sleep(gap)
+            self._last_start = time.monotonic()
             t0 = time.perf_counter()
             self.stats.requests += 1
             print(f"  [call] {ctx.variant} turn {ctx.turn} {self.model} request #{self.stats.requests}"
@@ -157,26 +174,33 @@ class GeminiRunner:
                 u = getattr(resp, "usage_metadata", None)
                 print(f"  [ok]   {dt/1000:.1f}s in={getattr(u, 'prompt_token_count', None)} "
                       f"cached={getattr(u, 'cached_content_token_count', None)} out={getattr(u, 'candidates_token_count', None)}", flush=True)
+                self.last_call_retries = {"retries_transient": n_transient, "retries_429": n_429,
+                                          "retry_wait_s": round(wait_total, 1)}
                 return resp, dt
             except Exception as e:  # noqa: BLE001
+                failed_after = time.perf_counter() - t0
                 if _is_transient(e) and not _is_rate_limit(e) and attempt < self.max_retries:
-                    # e.g. the server dropped the connection (httpx RemoteProtocolError)
-                    delay = min(30.0, (2 ** attempt) * 2.0) + random.uniform(0, 1.0)
+                    delay = min(MAX_BACKOFF_S, (2 ** attempt) * 2.0) + random.uniform(0, 1.0)
                     attempt += 1
+                    n_transient += 1
+                    wait_total += delay
                     self.stats.transient_retries += 1
-                    self.stats.events.append({"session_id": ctx.session_id, "turn": ctx.turn, "attempt": attempt,
-                                              "wait_s": round(delay, 1), "kind": "transient",
+                    self.stats.wait_s_transient += delay
+                    self.stats.events.append({"session_id": ctx.session_id, "variant": ctx.variant, "turn": ctx.turn,
+                                              "attempt": attempt, "wait_s": round(delay, 1), "kind": "transient",
+                                              "failed_after_s": round(failed_after, 2),
                                               "error": f"{type(e).__name__}: {str(e)[:200]}"})
-                    print(f"  [transient] {type(e).__name__} after {time.perf_counter() - t0:.1f}s: {str(e)[:120]}; retry {attempt}/{self.max_retries} in {delay:.1f}s", flush=True)
+                    print(f"  [transient] {type(e).__name__} after {failed_after:.1f}s: {str(e)[:120]}; "
+                          f"retry {attempt}/{self.max_retries} in {delay:.1f}s", flush=True)
                     time.sleep(delay)
                     continue
                 if _is_rate_limit(e):
                     quota = _quota_violation(e)
                     server_delay = _retry_delay_from_error(e)
                     daily = (quota is not None and "PerDay" in quota) or (server_delay or 0) > DAILY_QUOTA_WAIT_S
-                    self.stats.events.append({"session_id": ctx.session_id, "turn": ctx.turn, "attempt": attempt + 1,
-                                              "kind": "429", "quota_id": quota, "server_retry_delay_s": server_delay,
-                                              "error": str(e)[:300]})
+                    self.stats.events.append({"session_id": ctx.session_id, "variant": ctx.variant, "turn": ctx.turn,
+                                              "attempt": attempt + 1, "kind": "429", "quota_id": quota,
+                                              "server_retry_delay_s": server_delay, "error": str(e)[:400]})
                     if daily:
                         print(f"  [429] daily quota exhausted for {self.model} (quota: {quota}, "
                               f"server retry delay {server_delay}s). Stopping; retrying cannot help today.", flush=True)
@@ -186,12 +210,14 @@ class GeminiRunner:
                         raise
                     delay = min(MAX_BACKOFF_S, server_delay or (2 ** attempt) * 5.0) + random.uniform(0, 1.0)
                     attempt += 1
+                    n_429 += 1
+                    wait_total += delay
                     self.stats.retries_429 += 1
                     self.stats.wait_s_429 += delay
                     print(f"  [429] rate limited (quota: {quota}); retry {attempt}/{self.max_retries} in {delay:.1f}s", flush=True)
                     time.sleep(delay)
                     continue
-                print(f"  [error] {type(e).__name__} after {time.perf_counter() - t0:.1f}s, not retrying: {str(e)[:200]}", flush=True)
+                print(f"  [error] {type(e).__name__} after {failed_after:.1f}s, not retrying: {str(e)[:200]}", flush=True)
                 raise
 
     def run_turn(self, variant: str, history: list, text: str, ctx: SessionContext) -> tuple[list, str]:
@@ -218,6 +244,7 @@ class GeminiRunner:
                 config = self._config(variant, ctx)
                 n_before = len(ctx.model_calls)
                 resp, latency_ms = self._generate(contents, config, ctx)
+                ctx._last_retries = dict(self.last_call_retries)
                 self._record_usage(resp, latency_ms, ctx)
                 cand = resp.candidates[0] if resp.candidates else None
                 parts = list(cand.content.parts or []) if cand and cand.content else []
@@ -273,4 +300,5 @@ class GeminiRunner:
             turn=ctx.turn, call_idx=n, response_id=getattr(resp, "response_id", None),
             input_tokens=inp, cached_tokens=cached, cache_write_tokens=0, output_tokens=out,
             latency_ms=latency_ms, reasoning_tokens=g("thoughts_token_count"),
+            **getattr(ctx, "_last_retries", {}),
         ))

@@ -145,7 +145,7 @@ async def run_session(variant: str, session_idx: int, model_obj, model_name: str
             "tool_calls": [asdict(tc) | {"session_id": session_id} for tc in ctx.tool_calls]}
 
 
-async def run_session_gemini(variant: str, session_idx: int, runner, model_name: str, mock: bool) -> dict:
+async def run_session_gemini(variant: str, session_idx: int, runner, model_name: str, mock: bool, attempt: int = 1) -> dict:
     """Same bookkeeping as run_session, driven by the Gemini custom loop."""
     from .gemini_agent import GeminiRunner, user_text  # noqa: F401
 
@@ -173,31 +173,43 @@ async def run_session_gemini(variant: str, session_idx: int, runner, model_name:
     ) as root:
         trace_id = root.trace_id
         history: list = []
-        for t, step in enumerate(SCRIPT, start=1):
-            ctx.turn = t
-            ctx.request_id = str(uuid.uuid4())
-            n_tools_before = len(ctx.tool_calls)
-            r_before = runner.stats.retries_429
-            t0 = time.perf_counter()
-            history, final_text = runner.run_turn(variant, history, step["user"], ctx)
-            latency_ms = (time.perf_counter() - t0) * 1000
-            calls = [c for c in ctx.model_calls if c.turn == t]
-            tcalls = ctx.tool_calls[n_tools_before:]
-            inp = sum(c.input_tokens for c in calls)
-            cac = sum(c.cached_tokens for c in calls)
-            out = sum(c.output_tokens for c in calls)
-            turns.append({
-                "variant": variant, "session_idx": session_idx, "session_id": session_id, "trace_id": trace_id,
-                "turn": t, "request_id": ctx.request_id, "model_calls": len(calls),
-                "input_tokens": inp, "cached_tokens": cac, "cache_write_tokens": 0, "output_tokens": out,
-                "reasoning_tokens": sum(c.reasoning_tokens for c in calls),
-                "cached_ratio": round(cac / inp, 4) if inp else 0.0,
-                "latency_ms": round(latency_ms, 1),
-                "retries_429": runner.stats.retries_429 - r_before,
-                "tool_calls": len(tcalls), "tool_errors": sum(1 for c in tcalls if not c.ok),
-                "cost_usd": round(cost_usd(model_name, inp, cac, out), 8),
-                "final_output_chars": len(final_text or ""),
-            })
+        status, error, stop = "ok", "", False
+        try:
+            for t, step in enumerate(SCRIPT, start=1):
+                ctx.turn = t
+                ctx.request_id = str(uuid.uuid4())
+                n_tools_before = len(ctx.tool_calls)
+                r_before = runner.stats.retries_429
+                t0 = time.perf_counter()
+                history, final_text = runner.run_turn(variant, history, step["user"], ctx)
+                latency_ms = (time.perf_counter() - t0) * 1000
+                calls = [c for c in ctx.model_calls if c.turn == t]
+                tcalls = ctx.tool_calls[n_tools_before:]
+                inp = sum(c.input_tokens for c in calls)
+                cac = sum(c.cached_tokens for c in calls)
+                out = sum(c.output_tokens for c in calls)
+                turns.append({
+                    "variant": variant, "session_idx": session_idx, "session_id": session_id, "trace_id": trace_id,
+                    "turn": t, "request_id": ctx.request_id, "model_calls": len(calls),
+                    "input_tokens": inp, "cached_tokens": cac, "cache_write_tokens": 0, "output_tokens": out,
+                    "reasoning_tokens": sum(c.reasoning_tokens for c in calls),
+                    "cached_ratio": round(cac / inp, 4) if inp else 0.0,
+                    "latency_ms": round(latency_ms, 1),
+                    "retries_429": runner.stats.retries_429 - r_before,
+                    "tool_calls": len(tcalls), "tool_errors": sum(1 for c in tcalls if not c.ok),
+                    "cost_usd": round(cost_usd(model_name, inp, cac, out), 8),
+                    "final_output_chars": len(final_text or ""),
+                })
+        except KeyboardInterrupt:
+            raise
+        except BaseException as e:  # record the failed session instead of hiding it
+            from .gemini_agent import DailyQuotaExhausted
+            status, error = "failed", f"{type(e).__name__}: {str(e)[:300]}"
+            stop = isinstance(e, DailyQuotaExhausted)
+            root.status = "error"
+            root.set_attribute("cache_breaker.session_status", "failed")
+            root.set_attribute("cache_breaker.error", error)
+            print(f"  [session failed] {variant} {session_idx:02d} attempt {attempt} at turn {ctx.turn}: {error[:160]}", flush=True)
         s_in = sum(x["input_tokens"] for x in turns)
         s_cac = sum(x["cached_tokens"] for x in turns)
         s_out = sum(x["output_tokens"] for x in turns)
@@ -227,8 +239,11 @@ async def run_session_gemini(variant: str, session_idx: int, runner, model_name:
         "retries_429": runner.stats.retries_429 - retries_before,
         "tool_calls": len(ctx.tool_calls), "tool_errors": sum(1 for c in ctx.tool_calls if not c.ok),
         "cost_usd": round(s_cost, 8),
+        "status": status, "attempt": attempt, "failed_at_turn": (ctx.turn if status != "ok" else ""), "error": error,
+        "retries_transient": sum(c.retries_transient for c in ctx.model_calls),
+        "retry_wait_s": round(sum(c.retry_wait_s for c in ctx.model_calls), 1),
     }
-    return {"session": session, "turns": turns, "calls": calls_rows,
+    return {"session": session, "turns": turns, "calls": calls_rows, "stop": stop,
             "tool_calls": [asdict(tc) | {"session_id": session_id} for tc in ctx.tool_calls]}
 
 
@@ -250,7 +265,7 @@ async def main_async(args) -> Path:
     gemini_runner = None
     if provider == "gemini":
         from .gemini_agent import GeminiRunner
-        gemini_runner = GeminiRunner(model_name, args.temperature, mock=mock, thinking_level=(None if args.thinking_level == "default" else args.thinking_level))
+        gemini_runner = GeminiRunner(model_name, args.temperature, mock=mock, thinking_level=(None if args.thinking_level == "default" else args.thinking_level), pace_s=args.pace_s)
     elif mock:
         from agents import set_tracing_disabled
 
@@ -275,6 +290,7 @@ async def main_async(args) -> Path:
     order = [(v, i) for i in range(args.sessions) for v in variants]
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     results = []
+    stopped_early = ""
     current_env = None
     for v, i in order:
         if env_for(v) != current_env:
@@ -284,28 +300,27 @@ async def main_async(args) -> Path:
             init_sentry(sentry_mode, env_for(v),
                         capture_path=(out_dir / f"sentry_envelopes_{v}.jsonl") if sentry_mode == "local" else None)
             current_env = env_for(v)
-        try:
+        r = None
+        for attempt in (1, 2):
             if provider == "gemini":
-                r = await run_session_gemini(v, i, gemini_runner, model_name, mock)
+                r = await run_session_gemini(v, i, gemini_runner, model_name, mock, attempt=attempt)
             else:
                 r = await run_session(v, i, model_factory(i), model_name, args.temperature, mock)
-        except BaseException as e:  # keep whatever completed, plus the retry/429 log, then re-raise
+            results.append(r)
+            s = r["session"]
+            print(f"{'[MOCK] ' if mock else ''}{v:8s} session {i:02d}  status={s.get('status', 'ok')} in={s['input_tokens']:6d} cached={s['cached_tokens']:6d} "
+                  f"({s['cached_ratio']*100:5.1f}%) out={s['output_tokens']:5d} tools={s['tool_calls']} err={s['tool_errors']} "
+                  f"cost_usd={s['cost_usd']:.5f} trace_id={s['trace_id']}", flush=True)
+            if s.get("status", "ok") == "ok" or r.get("stop") or attempt == 2:
+                break
+            print(f"  session failed; cooling down 60s, then re-running {v} {i:02d} once (both attempts are reported)", flush=True)
             sentry_sdk.flush()
-            partial = {
-                "failed_variant": v, "failed_session_idx": i, "error": f"{type(e).__name__}: {str(e)[:500]}",
-                "model": model_name, "completed_sessions": [x["session"] for x in results],
-                "completed_turns": [t for x in results for t in x["turns"]],
-                "rate_limit_events": gemini_runner.stats.events if gemini_runner else None,
-                "requests_sent": gemini_runner.stats.requests if gemini_runner else None,
-            }
-            (out_dir / "partial_failure.json").write_text(json.dumps(partial, indent=2))
-            print(f"\nFAILED during {v} session {i:02d}: {type(e).__name__}. Partial data in {out_dir}/partial_failure.json", flush=True)
-            raise
-        results.append(r)
-        s = r["session"]
-        print(f"{'[MOCK] ' if mock else ''}{v:8s} session {i:02d}  in={s['input_tokens']:6d} cached={s['cached_tokens']:6d} "
-              f"({s['cached_ratio']*100:5.1f}%) out={s['output_tokens']:5d} tools={s['tool_calls']} err={s['tool_errors']} "
-              f"cost_usd={s['cost_usd']:.5f} trace_id={s['trace_id']}", flush=True)
+            time.sleep(60)
+        (out_dir / "progress.json").write_text(json.dumps([x["session"] for x in results], indent=1))
+        if r.get("stop"):
+            print("Daily free-tier quota exhausted: stopping the run. Completed sessions are kept.", flush=True)
+            stopped_early = "daily quota exhausted"
+            break
     sentry_sdk.flush()
 
     for v in variants:
@@ -330,6 +345,9 @@ async def main_async(args) -> Path:
     sentry_sdk.flush()
 
     sessions = [r["session"] for r in results]
+    for x in sessions:
+        for k, d in (("status", "ok"), ("attempt", 1), ("failed_at_turn", ""), ("error", ""), ("retries_transient", 0), ("retry_wait_s", 0.0)):
+            x.setdefault(k, d)
     turns = [t for r in results for t in r["turns"]]
     calls = [c for r in results for c in r["calls"]]
     tool_calls = [c for r in results for c in r["tool_calls"]]
@@ -351,8 +369,14 @@ async def main_async(args) -> Path:
         "pricing_source": GEMINI_PRICING_SOURCE_URL if provider == "gemini" else PRICING_SOURCE_URL,
         "pricing_fetched_on": FETCHED_ON, "cost_basis": "equivalent paid-tier cost computed locally",
         "versions": {p: version(p) for p in ("sentry-sdk", "openai-agents", "openai", "google-genai")},
-        "rate_limit_429": ({"retries": gemini_runner.stats.retries_429, "wait_s": round(gemini_runner.stats.wait_s_429, 1),
-                            "events": gemini_runner.stats.events} if gemini_runner else None),
+        "pace_s": args.pace_s if provider == "gemini" else None,
+        "stopped_early": stopped_early,
+        "requests_sent": gemini_runner.stats.requests if gemini_runner else None,
+        "retries": ({"retries_429": gemini_runner.stats.retries_429, "wait_s_429": round(gemini_runner.stats.wait_s_429, 1),
+                     "retries_transient": gemini_runner.stats.transient_retries,
+                     "wait_s_transient": round(gemini_runner.stats.wait_s_transient, 1),
+                     "pacing_wait_s": round(gemini_runner.stats.pacing_wait_s, 1),
+                     "events": gemini_runner.stats.events} if gemini_runner else None),
         "python": sys.version.split()[0], "platform": platform.platform(),
     }
     (out_dir / "run_meta.json").write_text(json.dumps(meta, indent=2))
@@ -376,6 +400,8 @@ def main() -> None:
     p.add_argument("--sentry", choices=["real", "local", "off"], default=None,
                    help="default: real for API runs, local (JSONL capture) for --mock")
     p.add_argument("--label", default="")
+    p.add_argument("--pace-s", type=float, default=float(os.environ.get("CB_PACE_S", 5.0)),
+                   help="min seconds between Gemini request starts (5.0 = max 12 RPM; free tier allows 15)")
     asyncio.run(main_async(p.parse_args()))
 
 

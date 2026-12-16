@@ -1,0 +1,68 @@
+  [call] baseline turn 1 gemini-3.5-flash-lite request #1
+  [ok]   0.7s in=5135 cached=None out=24
+  [call] baseline turn 1 gemini-3.5-flash-lite request #2
+  [ok]   4.6s in=5517 cached=None out=73
+  [call] baseline turn 1 gemini-3.5-flash-lite request #3
+  [ok]   5.4s in=6186 cached=None out=95
+  [call] baseline turn 2 gemini-3.5-flash-lite request #4
+  [ok]   2.1s in=6549 cached=None out=112
+  [call] baseline turn 3 gemini-3.5-flash-lite request #5
+  [ok]   2.3s in=6914 cached=None out=24
+  [call] baseline turn 3 gemini-3.5-flash-lite request #6
+  [ok]   4.0s in=7235 cached=None out=49
+  [call] baseline turn 3 gemini-3.5-flash-lite request #7
+  [ok]   6.8s in=7389 cached=None out=69
+  [call] baseline turn 3 gemini-3.5-flash-lite request #8
+  [ok]   2.1s in=7787 cached=4030 out=96
+  [call] baseline turn 4 gemini-3.5-flash-lite request #9
+  [ok]   19.8s in=8104 cached=None out=46
+  [call] baseline turn 5 gemini-3.5-flash-lite request #10
+  [transient] ServerError after 0.5s: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ; retry 1/5 in 2.1s
+  [call] baseline turn 5 gemini-3.5-flash-lite request #11 (attempt 2)
+  [ok]   0.6s in=8336 cached=None out=24
+  [call] baseline turn 5 gemini-3.5-flash-lite request #12
+  [ok]   1.2s in=8471 cached=None out=36
+  [call] baseline turn 6 gemini-3.5-flash-lite request #13
+  [ok]   4.8s in=8687 cached=None out=24
+  [call] baseline turn 6 gemini-3.5-flash-lite request #14
+  [ok]   2.9s in=8927 cached=None out=164
+  [call] baseline turn 7 gemini-3.5-flash-lite request #15
+  [ok]   5.2s in=9701 cached=None out=95
+  [call] baseline turn 8 gemini-3.5-flash-lite request #16
+  [ok]   5.5s in=10198 cached=None out=145
+baseline session 00  in=115136 cached=  4030 (  3.5%) out= 4901 tools=7 err=1 cost_usd=0.04571 trace_id=f6594fa8041c4565afaaf0a39a2a7cf1
+  [call] fixed turn 1 gemini-3.5-flash-lite request #17
+  [ok]   0.7s in=5145 cached=None out=24
+  [call] fixed turn 1 gemini-3.5-flash-lite request #18
+  [ok]   2.4s in=5520 cached=2025 out=70
+  [call] fixed turn 1 gemini-3.5-flash-lite request #19
+  [ok]   1.3s in=6275 cached=4049 out=89
+  [call] fixed turn 2 gemini-3.5-flash-lite request #20
+  [ok]   1.3s in=6688 cached=4045 out=79
+  [call] fixed turn 3 gemini-3.5-flash-lite request #21
+  [ok]   0.7s in=7088 cached=4041 out=24
+  [call] fixed turn 3 gemini-3.5-flash-lite request #22
+  [ok]   0.9s in=7352 cached=4037 out=49
+  [call] fixed turn 3 gemini-3.5-flash-lite request #23
+  [ok]   1.3s in=7613 cached=4034 out=78
+  [call] fixed turn 3 gemini-3.5-flash-lite request #24
+  [ok]   1.2s in=8067 cached=4033 out=108
+  [call] fixed turn 4 gemini-3.5-flash-lite request #25
+  [429] rate limited (quota: GenerateRequestsPerMinutePerProjectPerModel-FreeTier); retry 1/5 in 20.5s
+  [call] fixed turn 4 gemini-3.5-flash-lite request #26 (attempt 2)
+  [ok]   1.0s in=8438 cached=6045 out=46
+  [call] fixed turn 5 gemini-3.5-flash-lite request #27
+  [ok]   0.7s in=8753 cached=6040 out=24
+  [call] fixed turn 5 gemini-3.5-flash-lite request #28
+  [ok]   1.0s in=8845 cached=6034 out=41
+  [call] fixed turn 6 gemini-3.5-flash-lite request #29
+  [ok]   0.7s in=9068 cached=6029 out=24
+  [call] fixed turn 6 gemini-3.5-flash-lite request #30
+  [ok]   1.9s in=9305 cached=6026 out=114
+  [call] fixed turn 7 gemini-3.5-flash-lite request #31
+  [ok]   2.0s in=9988 cached=6026 out=149
+  [call] fixed turn 8 gemini-3.5-flash-lite request #32
+  [ok]   2.0s in=10627 cached=8036 out=149
+fixed    session 00  in=118772 cached= 70500 ( 59.4%) out= 4523 tools=7 err=1 cost_usd=0.02790 trace_id=82202f6fe8bf47ee8a1ec5900077807e
+
+wrote /workspace/sentry-challenge/cache-breaker/results/real/20261216-170318-smoke

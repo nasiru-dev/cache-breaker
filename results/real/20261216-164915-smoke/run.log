@@ -1,0 +1,84 @@
+  [429] rate limited (quota: GenerateRequestsPerMinutePerProjectPerModel-FreeTier); retry 1/5 in 29.7s
+  [transient] ServerError; retry 1/5 in 2.8s
+  [transient] ServerError; retry 2/5 in 4.4s
+  [transient] ServerError; retry 3/5 in 8.2s
+  [transient] ServerError; retry 4/5 in 16.9s
+  [transient] ServerError; retry 5/5 in 30.2s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/sentry-challenge/cache-breaker/cache_breaker/experiment.py", line 370, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/sentry-challenge/cache-breaker/cache_breaker/experiment.py", line 366, in main
+    asyncio.run(main_async(p.parse_args()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/workspace/sentry-challenge/cache-breaker/cache_breaker/experiment.py", line 288, in main_async
+    r = await run_session_gemini(v, i, gemini_runner, model_name, mock)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sentry-challenge/cache-breaker/cache_breaker/experiment.py", line 182, in run_session_gemini
+    history, final_text = runner.run_turn(variant, history, step["user"], ctx)
+                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sentry-challenge/cache-breaker/cache_breaker/gemini_agent.py", line 208, in run_turn
+    resp, latency_ms = self._generate(contents, config, ctx)
+                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sentry-challenge/cache-breaker/cache_breaker/gemini_agent.py", line 148, in _generate
+    resp = self.models.generate_content(model=self.model, contents=contents, config=config)
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/sentry_sdk/integrations/google_genai/__init__.py", line 219, in new_generate_content
+    response = f(self, *args, **kwargs)
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/google/genai/models.py", line 6171, in generate_content
+    return self._generate_content_with_continuation(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model=model, contents=contents, config=parsed_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sentry-challenge/cache-breaker/.venv/lib/python3.13/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}
+exit 1

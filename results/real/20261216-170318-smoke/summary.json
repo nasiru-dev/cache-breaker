@@ -11,11 +11,14 @@
       "output_tokens_total": 4901,
       "cached_ratio": 0.0350020844913841,
       "cached_ratio_turns_2plus": 0.04099778225396244,
+      "calls_with_cache_hit": 1,
       "cost_total": 0.0457052,
       "cost_per_session": 0.0457052,
-      "latency_per_session_s": 70.62819999999999,
-      "latency_per_turn_ms": 8828.525,
-      "latency_per_turn_p50_ms": 6633.85,
+      "cost_per_session_sd": 0.0,
+      "call_latency_mean_ms": 4530.873333333333,
+      "call_latency_p50_ms": 3969.0,
+      "call_latency_p95_ms": 10723.649999999987,
+      "session_wall_s_mean": 70.62819999999999,
       "tool_calls_total": 7,
       "tool_errors_total": 1
     },
@@ -29,13 +32,18 @@
       "output_tokens_total": 4523,
       "cached_ratio": 0.5935742430875964,
       "cached_ratio_turns_2plus": 0.6326694948542698,
+      "calls_with_cache_hit": 14,
       "cost_total": 0.0279041,
       "cost_per_session": 0.0279041,
-      "latency_per_session_s": 39.4627,
-      "latency_per_turn_ms": 4932.8375,
-      "latency_per_turn_p50_ms": 2288.3500000000004,
+      "cost_per_session_sd": 0.0,
+      "call_latency_mean_ms": 1257.7133333333334,
+      "call_latency_p50_ms": 1211.0,
+      "call_latency_p95_ms": 2099.2,
+      "session_wall_s_mean": 39.4627,
       "tool_calls_total": 7,
       "tool_errors_total": 1
     }
-  }
+  },
+  "sessions_attempted": 2,
+  "sessions_failed": []
 }

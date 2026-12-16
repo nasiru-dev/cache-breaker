@@ -27,6 +27,8 @@ class ModelCall:
     latency_ms: float
     reasoning_tokens: int = 0
     retries_429: int = 0
+    retries_transient: int = 0
+    retry_wait_s: float = 0.0
 
 
 @dataclass
@@ -38,6 +40,7 @@ class SessionContext:
     tool_calls: list[ToolCall] = field(default_factory=list)
     model_calls: list[ModelCall] = field(default_factory=list)
     _llm_started: float | None = None
+    _last_retries: dict = field(default_factory=dict)
 
     def record_tool(self, name: str, args: dict, ok: bool, error: str | None) -> None:
         self.tool_calls.append(ToolCall(self.turn, name, args, ok, error))
