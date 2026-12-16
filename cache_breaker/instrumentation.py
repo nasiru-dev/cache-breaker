@@ -1,7 +1,7 @@
 """Sentry setup.
 
 Modes:
-  real  - send to the project in SENTRY_DSN.
+  real  - send to the project in SENTRY_DSN (environment variable, or repo-root .env).
   local - capture envelopes to a JSONL file with a custom transport (nothing leaves
           the machine). Used by mock mode so the instrumentation itself is testable.
   off   - Sentry disabled.
@@ -21,6 +21,7 @@ from sentry_sdk.integrations.logging import LoggingIntegration
 from sentry_sdk.transport import Transport
 
 from . import __version__
+from .envfile import load_dotenv
 
 LOCAL_DUMMY_DSN = "https://00000000000000000000000000000000@o0.ingest.invalid/0"
 
@@ -62,6 +63,8 @@ def init_sentry(mode: str, environment: str, capture_path: Path | None = None) -
         release=release,
         # SDK 3.x replaced send_default_pii for AI data: record prompts, tool args and outputs.
         data_collection={"gen_ai": {"inputs": True, "outputs": True}},
+        # Sentry Logs: SDK 3.x sends logs by default (no enable flag). Structured logs go
+        # through sentry_sdk.logger; stdlib logging records at WARNING+ are forwarded too.
         integrations=[LoggingIntegration(level=logging.WARNING)],
         _experiments={"agent_setup_complete": True},
     )
@@ -75,6 +78,8 @@ def init_sentry(mode: str, environment: str, capture_path: Path | None = None) -
         JsonlCaptureTransport.path = capture_path
         sentry_sdk.init(dsn=LOCAL_DUMMY_DSN, transport=JsonlCaptureTransport, **common)
         return f"local ({capture_path})"
+    if not os.environ.get("SENTRY_DSN"):
+        load_dotenv()  # fall back to the gitignored .env
     dsn = os.environ.get("SENTRY_DSN")
     if not dsn:
         raise SystemExit("SENTRY_DSN is not set; use --sentry local or --sentry off")

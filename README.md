@@ -53,6 +53,7 @@ python3 -m venv .venv
 
 # 2) Real runs (needs both secrets)
 export SENTRY_DSN=...        # Sentry > Project Settings > Client Keys (DSN)
+                             # or put it in .env (gitignored); used when the env var is unset
 export OPENAI_API_KEY=...
 ./scripts/smoke.sh           # 1 session per variant (or: make smoke)
 ./scripts/experiment.sh      # 10 sessions x 8 turns per variant (or: make experiment)
@@ -102,6 +103,17 @@ https://developers.openai.com/api/docs/pricing, fetched 2026-12-16:
 | gpt-4o-mini | 0.15 | 0.075 | 0.60 |
 
 cost = (input − cached) × input price + cached × cached price + output × output price.
+
+## Sentry account setup
+
+- Project: `cache-breaker-agent` (Python) in org `individual-es`. The DSN lives in `.env` (gitignored) or `SENTRY_DSN`.
+- `.venv/bin/python scripts/verify_sentry.py` raises one identifiable test error
+  (`SentryVerificationError: Sentry test error <timestamp>`) through the app's own `init_sentry()`,
+  inside an instrumented `verification_session` span, environment `verification`.
+- `.venv/bin/python -m cache_breaker.experiment --mock --sessions 1 --sentry real` sends MOCK
+  agent traces (environments `mock-baseline` / `mock-fixed`, model `mock/gpt-4.1-mini`) to the real project.
+- Sentry Logs: SDK 3.x sends logs by default. Each run writes one structured summary log per
+  variant via `sentry_sdk.logger`; stdlib `logging` records at WARNING+ are forwarded too.
 
 ## Mock mode
 

@@ -198,6 +198,27 @@ async def main_async(args) -> Path:
               f"cost_usd={s['cost_usd']:.5f} trace_id={s['trace_id']}", flush=True)
     sentry_sdk.flush()
 
+    for v in variants:
+        vs = [x["session"] for x in results if x["session"]["variant"] == v]
+        if not vs:
+            continue
+        if env_for(v) != current_env and sentry_mode != "off":
+            sentry_sdk.flush()  # logs are batched; flush before the client is replaced
+            init_sentry(sentry_mode, env_for(v),
+                        capture_path=(out_dir / f"sentry_envelopes_{v}.jsonl") if sentry_mode == "local" else None)
+            current_env = env_for(v)
+        # Sentry Logs summary for this variant (structured attributes, linked to the trace by the SDK).
+        sentry_sdk.logger.info(
+            "cache_breaker run summary variant={variant} sessions={sessions} mock={mock}",
+            attributes={
+                "variant": v, "mock": mock, "run_id": run_id, "sessions": len(vs),
+                "input_tokens": sum(x["input_tokens"] for x in vs),
+                "cached_tokens": sum(x["cached_tokens"] for x in vs),
+                "output_tokens": sum(x["output_tokens"] for x in vs),
+            },
+        )
+    sentry_sdk.flush()
+
     sessions = [r["session"] for r in results]
     turns = [t for r in results for t in r["turns"]]
     calls = [c for r in results for c in r["calls"]]
