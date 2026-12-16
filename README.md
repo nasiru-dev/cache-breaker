@@ -9,6 +9,25 @@ measures the difference with real API calls.
 Built for the Sentry Agent Tracing Challenge. MIT licensed.
 
 <!-- RESULTS:START -->
+## Results (real run)
+
+Run `20261216-181019-combined`, 2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 2026-12-16 16:10 to 17:10 UTC: `gemini-3.5-flash-lite` on the Gemini free tier, 9 completed sessions per variant x 8 turns, variants alternated, 270 model calls. Every session is listed in `results/real/20261216-181019-combined/report.md`.
+
+| Metric | Baseline | Fixed | Change |
+|---|---:|---:|---:|
+| Cache-hit ratio (cached / input tokens) | 0.6% | 54.7% | +54.1 pp |
+| Calls with any cache hit | 1 / 135 | 116 / 135 | |
+| Input tokens / uncached input tokens | 997,466 / 991,458 | 1,033,769 / 468,047 | uncached -52.8% |
+| Cost per session, equivalent paid tier | USD 0.04235 | USD 0.02673 | -36.9% |
+| Per-call latency p50 / p95 (retry waits excluded) | 2,196 / 10,553 ms | 2,864 / 9,854 ms | p50 +30.4% |
+| Sessions whose spans in Sentry match the CSVs exactly | 13 / 13 | 15 / 15 | |
+
+Retries: 92 x transient 5xx and 0 x per-minute 429, all logged and excluded from latency; 1 x daily-quota 429 ended the supplementary run. Failed session attempts: 8 of 28, all kept in the evidence. Costs apply paid-tier prices to the measured tokens; the run itself used the free tier. Caveats: free-tier implicit caching is best-effort and not documented for this model; the shop and the conversation are fake.
+
+![Cache hit ratio per turn](results/real/20261216-181019-combined/charts/cached_ratio_per_turn.png)
+
+![Input vs cached tokens per call](results/real/20261216-181019-combined/charts/tokens_per_call.png)
+
 <!-- RESULTS:END -->
 
 ## The agent
