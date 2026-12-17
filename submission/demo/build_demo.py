@@ -51,10 +51,18 @@ shots = {
   ("s07-02-turn5-red-lookup-order-KC-99999.png", 5.0, FULL, rect_around(960, 560, 1880), [(292, 760, 560, 790)], 0.45),
   ("s07-03-typo-correction-KC-10533-success.png", 4.8, rect_around(960, 500, 1850), FULL, [(1680, 515, 1870, 546)], 0.45),
  ],
+ 9: [
+  ("s09-01-explore-cache-by-environment.png", 7.0, FULL, rect_around(1180, 560, 1760), [(1330, 790, 1650, 978)], 0.45),
+ ],
+ 10: [
+  ("s10-01-alert-baseline.png", 5.0, FULL, rect_around(1000, 330, 1840), [(1408, 236, 1762, 340), (1412, 570, 1778, 598)], 0.45),
+  ("s10-02-alert-fixed.png", 5.0, FULL, rect_around(1000, 330, 1840), [(1408, 236, 1762, 340), (1412, 570, 1778, 598)], 0.45),
+ ],
  8: [
   ("s08-01-end-card.png", 10.0, FULL, rect_around(960, 536, 1880), [], 0),
  ],
 }
+ORDER = [2, 3, 4, 5, 6, 9, 7, 10, 8]
 
 def lerp(a, b, t):
     return tuple(x + (y - x) * t for x, y in zip(a, b))
@@ -92,7 +100,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(HERE, "smoke_r
                 "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "12", seg1], check=True)
 d1 = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", seg1]))
 clips.append((seg1, d1, 1))
-for seg in range(2, 9):
+for seg in ORDER:
     for idx, spec in enumerate(shots[seg]):
         path, dur = render_shot(seg, idx, spec)
         clips.append((path, dur, seg))
@@ -117,7 +125,7 @@ for k in range(1, len(clips)):
     t = offset + clips[k][1]
 total = t
 ends = {}
-segs = sorted(starts)
+segs = list(starts)  # playback order
 for i, s in enumerate(segs):
     ends[s] = starts[segs[i + 1]] if i + 1 < len(segs) else total
 
@@ -129,13 +137,21 @@ caps = {
  5: "Model Details, baseline: almost no cached input",
  6: "Fixed: 690K cached tokens. The 9 completed pairs: 0.6% vs 54.7% cached",
  7: "Bonus: Conversations replays the chat, including the failed lookup_order for KC-99999",
+ 9: "Explore, run window: cache-read 690K fixed vs 12K baseline",
+ 10: "Alerts: cached-token sum below 250,000 in 1 hour",
 }
+TOP_CAPTIONS = {9, 10}
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 vf = []
 for s, text in caps.items():
     if s == 1:
         text = "Cache Breaker: a support agent whose prompt cache\nsilently stopped working (replay of a real run)"
     txt = text.replace("\\", "\\\\").replace("%", "%%").replace(":", "\\:").replace("'", "\u2019").replace(",", "\\,")
+    if s in TOP_CAPTIONS:
+        vf.append(f"drawtext=fontfile={FONT}:text='{txt}':fontsize=40:fontcolor=white:"
+                  f"box=1:boxcolor=black@0.68:boxborderw=18:text_align=C:expansion=none:x=28:y=22:"
+                  f"enable='between(t,{starts[s]:.3f},{ends[s]:.3f})'")
+        continue
     vf.append(f"drawtext=fontfile={FONT}:text='{txt}':fontsize=44:fontcolor=white:"
               f"box=1:boxcolor=black@0.68:boxborderw=22:line_spacing=10:text_align=C:expansion=none:x=(w-text_w)/2:y=h-text_h-46:"
               f"enable='between(t,{starts[s]:.3f},{ends[s]:.3f})'")

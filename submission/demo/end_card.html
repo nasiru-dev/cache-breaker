@@ -16,7 +16,14 @@
   td.f { color: #56d364; font-weight: 700; }
   .big { margin-top: 4vh; font-size: 3.6vw; font-weight: 800; }
   .big span { color: #56d364; }
-  .foot { margin-top: 3vh; font-size: 1.5vw; color: #7d8595; }
+  .ci { margin-top: 1.2vh; font-size: 1.9vw; color: #c9ced8; }
+  .quality { margin-top: 2.2vh; font-size: 2.2vw; font-weight: 600; }
+  .quality span { color: #56d364; }
+  .foot { margin-top: 2.4vh; font-size: 1.5vw; color: #7d8595; }
+  .repo { margin-top: 1.4vh; font-size: 1.9vw; color: #f2f3f5; font-weight: 600; }
+  h1 { font-size: 4.6vw; }
+  .sub { margin-bottom: 2.6vh; }
+  .big { margin-top: 2.6vh; }
 </style>
 </head>
 <body>
@@ -30,7 +37,10 @@
     <tr><td>Uncached input tokens</td><td class="b">991,458</td><td class="f">468,047</td></tr>
   </table>
   <div class="big"><span>36.9% cheaper</span> per session, from moving one line</div>
+  <div class="ci">95% bootstrap CI for the cost change: &minus;40.6% to &minus;32.7% (9 pairs, a small sample)</div>
+  <div class="quality">Answer quality: <span>45/45</span> checks passed, baseline and fixed alike</div>
   <div class="foot">9 sessions per variant, gemini-3.5-flash-lite, traced with Sentry agent tracing. Sentry&rsquo;s gen_ai.cost matches these costs exactly.</div>
+  <div class="repo">github.com/nasiru-dev/cache-breaker</div>
 </div>
 </body>
 </html>

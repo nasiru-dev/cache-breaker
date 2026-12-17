@@ -42,7 +42,7 @@ I ran both variants as a controlled experiment: **9 sessions each, 8 turns per s
 <!-- TODO: upload submission/demo/cache_breaker_demo.mp4 and paste its YouTube / Loom link on its own line here so DEV embeds it. -->
 **VIDEO: TODO (link)**
 
-<!-- Upload this file to YouTube or Loom, then put the link above: submission/demo/cache_breaker_demo.mp4 (73.3 s, 1920x1080, H.264, silent). It is built from the 14 s terminal replay plus real browser captures of the Sentry UI with slow zooms, burned-in captions and a "Real Sentry data · captured from browser" label. -->
+<!-- Upload this file to YouTube or Loom, then put the link above: submission/demo/cache_breaker_demo.mp4 (89.1 s, 1920x1080, H.264, silent). It is built from the 14 s terminal replay plus real browser captures of the Sentry UI with slow zooms, burned-in captions and a "Real Sentry data · captured from browser" label. In order: the replay; the baseline trace; the baseline and fixed chat spans; the baseline and fixed Model Details dashboards; the Explore breakdown of cache-read tokens by environment; the conversation with the failed lookup_order for KC-99999; the per-environment cached-token alerts; and the end card. -->
 
 Terminal replay of the real smoke run (2026-12-16, 17:03 WAT). The lines are the unedited stdout of that run; only the timing is compressed:
 

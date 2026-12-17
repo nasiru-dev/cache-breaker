@@ -41,8 +41,25 @@ Notes
 
 ## How the final video was made
 
-The finished demo is `submission/demo/cache_breaker_demo.mp4` (73.3 s, 1920x1080, H.264, 30 fps, silent). The x11grab screen recording could not capture the browser window, so segments 2–8 were built from 17 real browser viewport captures (1920x1072) in `submission/demo/frames/` instead of a live recording. Segment 1 is still `smoke_replay_14s.mp4`, scaled and padded to 1920x1080, and it keeps its own "REPLAY of a real run" label.
+The finished demo is `submission/demo/cache_breaker_demo.mp4` (89.1 s, 1920x1080, H.264, 30 fps, silent). The x11grab screen recording could not capture the browser window, so everything after the replay was built from 21 real browser captures in `submission/demo/frames/` instead of a live recording: the 17 original viewport captures (1920x1072), the end card re-rendered from `end_card.html`, and screenshots 15, 13 and 14 (1500x945, cropped to remove the Seer panel), scaled to 1072 px high and centred on a 1920x1072 canvas. Segment 1 is still `smoke_replay_14s.mp4`, scaled and padded to 1920x1080, and it keeps its own "REPLAY of a real run" label.
 
-Each browser frame gets a slow zoom/pan toward the value that matters in that shot (the 6,181 / 4,044 token rows, the "Current time:" line, the handbook title, the Token Types legend, Model Cost $0.298, the conversation header stats, the red `lookup_order` KC-99999 row, and the "Sorry, typo" correction). A red outline appears around that value partway through the shot. Shots are joined with 0.4 s crossfades. The caption lines from the table above are burned in at the bottom, and a small "Real Sentry data · captured from browser" label sits in the top-right corner from segment 2 until the end card. The end card has no caption.
+Each browser frame gets a slow zoom/pan toward the value that matters in that shot (the 6,181 / 4,044 token rows, the "Current time:" line, the handbook title, the Token Types legend, Model Cost $0.298, the conversation header stats, the red `lookup_order` KC-99999 row, the "Sorry, typo" correction, the cache-read column of the Explore aggregates table, and the alert threshold and environment rows). A red outline appears around that value partway through the shot. Shots are joined with 0.4 s crossfades. The caption lines are burned in at the bottom, except for the Explore and alert segments, whose captions sit at the top left so they do not cover the aggregates table at the bottom, and a small "Real Sentry data · captured from browser" label sits in the top-right corner from segment 2 until the end card. The end card has no caption.
 
-Rebuild with `python3 submission/demo/build_demo.py` (needs ffmpeg and Pillow). `demo_contact_sheet.png` shows 9 frames sampled from the final video.
+Rebuild with `python3 submission/demo/build_demo.py` (needs ffmpeg and Pillow). `demo_contact_sheet.png` shows 21 frames sampled from the final video, one per shot.
+
+## Segments of the rebuilt video (89.1 s)
+
+The table above is the original recording plan. The rebuilt video uses this order and these times (boundaries fall in the middle of the 0.4 s crossfades):
+
+| Segment | Time | What it shows | Caption |
+|---|---|---|---|
+| Replay | 0:00.0–0:14.1 | Terminal replay of the 17:03 WAT smoke run | "Cache Breaker: a support agent whose prompt cache silently stopped working (replay of a real run)" |
+| Baseline trace | 0:14.1–0:20.7 | Agent Activity tree, then the red failed `lookup_order` | "Every session is one Sentry trace: agent turns, model calls, tool calls" |
+| Baseline span | 0:20.7–0:29.5 | Turn 2 chat span: 6,181 input tokens, no cache_read; Input starts with `Current time:` | "Baseline, turn 2: 6,181 input tokens, 0 cached. The prompt starts with a timestamp" |
+| Fixed span | 0:29.5–0:38.3 | Same call: 4,044 of 6,619 cached; Input starts with the handbook | "Fixed, same call: 4,044 of 6,619 tokens cached. The prompt starts with the handbook" |
+| Model Details, baseline | 0:38.3–0:44.1 | Token Types legend | "Model Details, baseline: almost no cached input" |
+| Model Details, fixed | 0:44.1–0:51.1 | Token Types legend, Model Cost $0.298 | "Fixed: 690K cached tokens. The 9 completed pairs: 0.6% vs 54.7% cached" |
+| Explore by environment | 0:51.1–0:57.7 | Screenshot 15: aggregates table, cache-read 690K fixed vs 12K baseline | "Explore, run window: cache-read 690K fixed vs 12K baseline" (top left) |
+| Conversations | 0:57.7–1:10.1 | Conversation header, red `lookup_order` KC-99999, typo correction to KC-10533 | "Bonus: Conversations replays the chat, including the failed lookup_order for KC-99999" |
+| Alerts | 1:10.1–1:19.3 | Screenshots 13 and 14: baseline and fixed monitors, threshold below 250,000, environment | "Alerts: cached-token sum below 250,000 in 1 hour" (top left) |
+| End card | 1:19.3–1:29.1 | Results table, 36.9% cheaper, 95% bootstrap CI -40.6% to -32.7%, answer quality 45/45, repo link | none |
