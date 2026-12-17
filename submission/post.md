@@ -14,7 +14,7 @@ Sentry's agent traces did. This post follows that trail: from the dashboards, to
 
 ## What I Built
 
-**Cache Breaker** is a support agent with one bug of a kind that is easy to ship and hard to notice. Nothing errors, the answers look fine and the token totals look normal, but the bill goes up. Sentry's agent traces show it in a couple of clicks.
+**Cache Breaker** is that support agent: one bug of a kind that is easy to ship and hard to notice, because the bill goes up while nothing errors.
 
 The agent is **Kes**, the chat support agent of *Kestrel Cycles*, a made-up online bike shop:
 
@@ -106,9 +106,6 @@ Split by environment, the AI Agents Model Details dashboards tell a different st
 ![AI Agents Model Details, environment fixed](./screenshots/03-models-fixed.png)
 *AI Agents Model Details, environment:fixed: Token Types shows Input Tokens **1,273,505**, Cached Input Tokens **690,746** (54.2%) and Output Tokens 41,003; Model Cost **$0.298**; the Models table shows 233 requests and 63 errors. These totals cover all 15 fixed traces, including 6 failed attempts (239,736 input, 125,024 cached). The 9 completed pairs alone give 1,033,769 input, 565,722 cached (**54.7%**) and USD 0.24060. See the reconciliation below.*
 
-![Explore query: sum of cache-read tokens by environment](./screenshots/12-explore-cache-read.png)
-*Explore → Traces, query `span.op:gen_ai.chat`, sum of `gen_ai.usage.cache_read.input_tokens` grouped by environment: **690K** for fixed vs **12K** for baseline. These are the same window totals as the two Model Details shots (690,746 vs 12,023).*
-
 ![Explore, gen_ai.chat spans, Dec 16, 4:10 PM to 5:10 PM UTC, grouped by environment: sum of input tokens is 1.2M for both; sum of cache-read tokens is 690K for fixed and 12K for baseline (the table rounds; exact values 690,746 and 12,023).](./screenshots/15-explore-cache-by-environment.png)
 
 **Clue 2: one chat span.** I opened baseline session 00 and went to its first chat span of turn 2. Its attributes show the input tokens, but `gen_ai.usage.cache_read.input_tokens` is missing, which means Gemini served none of this prompt from cache.
@@ -141,7 +138,7 @@ Split by environment, the AI Agents Model Details dashboards tell a different st
 
 The model still sees the time and request ID. It just sees them after the cacheable prefix.
 
-**Clue 4: the same span after the fix.** In fixed session 00, the matching turn-2 chat span now carries `gen_ai.usage.cache_read.input_tokens` = **4,044** of **6,619** input tokens. The baseline span sent **6,181 input tokens with 0 cached**. The fixed span's system instructions start directly with the handbook.
+**Clue 4: the same span after the fix.** In fixed session 00, the matching turn-2 chat span now carries `gen_ai.usage.cache_read.input_tokens` = **4,044** of **6,619** input tokens. The fixed span's system instructions start directly with the handbook.
 
 ![Fixed chat span attributes, tokens filter](./screenshots/06-fixed-chat-attrs.png)
 *Fixed trace `c29fdaf2dd2d42efa83d22039e446450`, turn 2, first chat span (`9f3c373fc755d361`), Attributes filtered to "tokens": `gen_ai.usage.input_tokens` = **6,619** and `gen_ai.usage.cache_read.input_tokens` = **4,044** (61.1%). The span header reads "90% faster than avg, 3.87x".*
@@ -162,16 +159,11 @@ At first glance both variants look identical: same model, same number of model c
 | Output tokens | 3,714 | 3,698 |
 | Tool calls / errors | 7.0 / 1.0 | 7.0 / 1.0 |
 
-**Did the fix change the answers?** I checked afterwards, without re-running anything: Sentry stores each chat span's output (`gen_ai.output.messages`), so I pulled the final reply of every turn of the 9 paired sessions from Sentry and scored it against a short checklist. The checks were: the order status matches the `lookup_order` result, refund handling follows the policy, the KC-99999 typo is caught and the agent asks for the right number, no invented order data, and tone. Most of this is deterministic comparison with the tool results recorded on the tool spans; the rest is a rubric read of all 144 replies. Both variants passed all five checks in all 9 sessions (45 of 45 checks each), and both made the same tool calls. The small slips cut both ways: a recap shortened the refund timing in 3 baseline sessions and 1 fixed one, and the fixed sessions more often used the customer's first name, which the handbook allows only if the customer gave it. This is one scripted conversation, so it shows the fix did not break these answers, not that quality is identical in general. Details: "Answer quality: baseline vs fixed" in evidence.md; the replies are in submission/quality/.
-
-Across the 9 sessions per variant, the cached share went from **0.6%** to **54.7%**, and the cost per session fell by **36.9%** (95% CI -40.6% to -32.7%). Uncached input tokens fell by **52.8%**. The full comparison is in "3. How I fixed it" below.
-
+**Did the fix change the answers?** I checked afterwards, without re-running anything: Sentry stores each chat span's output (`gen_ai.output.messages`), so I pulled the final reply of every turn of the 9 paired sessions from Sentry and scored it against a short checklist. The result is no regression on a 5-point checklist across 9 runs of the scripted conversation: baseline and fixed each passed all five checks in all 9 sessions (45 of 45 checks each), and both made the same tool calls. The checks were: the order status matches the `lookup_order` result, refund handling follows the policy, the KC-99999 typo is caught and the agent asks for the right number, no invented order data, and tone. Most of this is deterministic comparison with the tool results recorded on the tool spans; the tone review, and the check of later recaps, was an unblinded manual read of all 144 replies. The checks are tailored to this script. The small slips cut both ways: a later recap said Visa refunds take "3 to 10 business days after warehouse receipt", dropping the 2-business-day issuing step, in 3 baseline sessions and 1 fixed one (the direct answer on turn 4 gave the correct timing in all four); the first name "Dana", which the customer never gave, was used in 3 baseline and 6 fixed sessions; and baseline 09 turn 6 is 152 words, over the handbook's "most answers under 120". This is one scripted conversation, so it shows the fix did not break these answers, not that quality is identical in general. Details: "Answer quality: baseline vs fixed" in evidence.md; the replies are in submission/quality/.
 
 ### 2. What went wrong
 
-The difference is in one attribute. On baseline chat spans, `gen_ai.usage.cache_read.input_tokens` is missing, which means Gemini reported zero cached tokens. Open the span's system instructions and the cause is the first line: `Current time: ... | request_id: ...`, different on every turn. In the Models dashboard's **Token Types** widget, baseline is almost entirely uncached input.
-
-Example: session 00, first model call of turn 2. Baseline sent **6,181 input tokens with 0 cached**. Fixed sent **6,619 with 4,044 cached**. The screenshots of both spans are in "Following the clues" above.
+The difference is in one attribute: on baseline chat spans, `gen_ai.usage.cache_read.input_tokens` is missing, which means Gemini reported zero cached tokens, and the cause is the `Current time: ... | request_id: ...` line at the top of the system instructions. In session 00, first model call of turn 2, baseline sent **6,181 input tokens with 0 cached**; fixed sent **6,619 with 4,044 cached**. The screenshots of both spans are in "Following the clues" above.
 
 ![Prompt-cache hit ratio per turn](./charts/cached_ratio_per_turn.png)
 
@@ -207,7 +199,7 @@ A paired bootstrap over the 9 pairs (10,000 resamples) puts the 95% CI for the c
 
 <!-- DEV NOTE: upload every image in this post (screenshots/*.png, charts/*.png, demo/smoke_replay.gif) to DEV's image uploader and replace each relative path (./screenshots/..., ./charts/..., ./demo/...) with the uploaded URL. Relative paths will not render in the published post. -->
 
-All 28 sessions, with trace IDs, conversation IDs, tokens and Sentry-vs-local cost, are in the evidence table (evidence.md in the repo). The screenshots use session 00, the first pair of the run, not a hand-picked one.
+All 28 sessions, with trace IDs, conversation IDs, tokens and Sentry-vs-local cost, are in the evidence table (evidence.md in the repo).
 
 The Sentry org is private, so the trace IDs are listed as plain IDs, not links. They are there so readers can match them to the screenshots in this post and to `results/real/20261216-181019-combined/sessions.csv` in the repo. Every claim in this post is backed by a screenshot or a file in the repo.
 
