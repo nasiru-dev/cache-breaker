@@ -135,6 +135,8 @@ The model still sees the time and request ID. It just sees them after the cachea
 
 At paid-tier prices, that is about **USD 15.62 saved per 1,000 conversations** from one line, on the cheapest model in the family. Sentry's own cost attribute agrees with my calculation to the sixth decimal in every session.
 
+A paired bootstrap over the 9 pairs (10,000 resamples) puts the 95% CI for the cost change at -40.6% to -32.7% (USD -0.01783 to -0.01338 per session), for the uncached-input change at -56.4% to -49.2%, and for the cached-share difference at +51.0 to +57.4 percentage points; N = 9 is small, so these intervals only reflect variation among these sessions.
+
 ![Cost per session](./charts/cost_per_session.png)
 
 **Honest limits:**
@@ -221,6 +223,6 @@ For the last failed fixed attempt, one successful call (7,986 input tokens, 4,00
 ![Issues feed, run window](./screenshots/11-issues.png)
 *Issues, run window: one issue, `CACHE-BREAKER-AGENT-3` ServerError "This model is currently experiencing high demand", 99 events.*
 
-**Wasted tokens.** The waste is the uncached input: baseline re-sent 991,458 tokens at full price versus 468,047 for fixed. That is about **58,157 tokens per conversation** paid at 10x the cached rate for nothing. The waste lives in the input tokens; output tokens barely change (-0.4%). Sentry already splits input from cached tokens (see the Explore query above), so an alert on cache_read / input for a prompt that should be static would catch this regression the day it ships.
+**Wasted tokens.** The waste is the uncached input: baseline re-sent 991,458 tokens at full price versus 468,047 for fixed. That is about **58,157 tokens per conversation** paid at 10x the cached rate for nothing. The waste lives in the input tokens; output tokens barely change (-0.4%). Sentry already splits input from cached tokens (see the Explore query above). After the runs, I created a Sentry metric alert, "Cache Breaker: prompt-cache hit ratio below 20%", on `gen_ai.chat` spans over a 1-hour window. Sentry's span metric alerts do not support equations, so it cannot compute cache_read / input directly. Instead it fires when the **sum of cached input tokens** falls below 250,000, about 20% of the roughly 1.2M input tokens each environment logged in the run hour, and it has no environment filter, so it sums all environments. It was created after the runs and cannot evaluate the past, so I checked it retroactively with the same query: in the run hour the cached-token sum was 12,023 for baseline (below 250,000) and 690,746 for fixed (above), but 702,769 across all environments, so the alert as configured would not have fired on this run. Details in evidence.md.
 
 <!-- Don't forget to add a cover image if you want! -->

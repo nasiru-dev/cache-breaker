@@ -151,6 +151,68 @@ Each session is scored on five points. Points 1, 3 and 4 and most of point 2 are
 
 Limits: this is one scripted conversation with 9 sessions per variant, scored with string checks plus one reader, not a blinded human or model grading. It can catch wrong facts, missed policy steps and invented IDs, but it does not measure helpfulness in general.
 
+## Bootstrap confidence intervals (paired, 9 pairs)
+
+Script: `python3 scripts/bootstrap_ci.py` (reads `results/real/20261216-181019-combined/sessions.csv`). It keeps the 9 complete baseline/fixed pairs, the same sessions as the headline: session indexes 00, 01, 02, 05, 06, 07, 08, 09, S00.
+
+Method: paired bootstrap. Each resample draws 9 pairs with replacement and keeps each baseline session with its fixed partner. 10,000 resamples, seed 20261216. Each statistic is computed on the resample the same way as the headline (cost: difference of per-session means; tokens: ratio of sums). The interval is the 2.5th to 97.5th percentile of the resampled values.
+
+| Statistic | Estimate | 95% bootstrap CI |
+|---|---:|---:|
+| Cost per session, baseline | USD 0.04235 | |
+| Cost per session, fixed | USD 0.02673 | |
+| Cost delta per session (fixed - baseline) | USD -0.01562 | USD -0.01783 to -0.01338 |
+| Cost delta (%) | -36.9% | -40.6% to -32.7% |
+| Uncached input tokens delta (%) | -52.8% | -56.4% to -49.2% |
+| Cached share, baseline / fixed | 0.6% / 54.7% | |
+| Cached-share difference (fixed - baseline) | +54.1 pp | +51.0 to +57.4 pp |
+
+Per-pair cost delta (fixed - baseline, USD): -0.01468, -0.01970, -0.01914, -0.02025, -0.01045, -0.01301, -0.01144, -0.01738, -0.01453. All 9 pairs are cheaper with the fix.
+
+N = 9 pairs is small. The intervals only resample these 9 pairs, so they describe variation between sessions of this one scripted conversation on this one day. They do not cover other prompts, traffic patterns, days or models.
+
+## Sentry metric alert: prompt-cache hit ratio
+
+Created on 2026-12-17 at 16:44 WAT (15:44 UTC), after the runs, with the authenticated Sentry CLI's API client (`sentry api`). It is the only change made in Sentry. No notification workflow is connected (`workflowIds: []`).
+
+- Detector ID: `11307334` (type `metric_issue`), project `cache-breaker-agent` (4512611809361920), org `individual-es`
+- URL: https://individual-es.sentry.io/issues/alerts/rules/details/11307334/ (private org)
+- Name: "Cache Breaker: prompt-cache hit ratio below 20%"
+- Created: `2026-12-17T15:44:32Z` (16:44 WAT), enabled, static threshold
+- Query: `span.op:gen_ai.chat`, dataset spans (events analytics platform), environment: all (no environment filter)
+- Window: 3600 s (1 h)
+- Aggregate: `sum(tags[gen_ai.usage.cache_read.input_tokens,number])`
+- Condition: critical when the aggregate is below 250,000; resolved when it is at least 250,000
+
+**Why it is not a ratio.** A ratio cannot be configured on this plan. The detector API rejected every equation:
+- `equation|sum(gen_ai.usage.cache_read.input_tokens) / sum(gen_ai.usage.input_tokens)`: "Invalid Metric: Span monitors do not support equations."
+- The same equation with `tags[...]` syntax: same error.
+- The CLI's own create command, `sentry alert metrics create`, first failed with `{"dataSources":{"environment":["This field is required."]}}`, both without `--environment` and with `--environment ''`. Nothing was created by those attempts.
+
+The alert therefore watches the **sum of cached input tokens** over 1 hour on `gen_ai.chat` spans. The threshold of 250,000 is about 20% of the input tokens that `gen_ai.chat` spans recorded per environment in the run hour (baseline 1,221,083, fixed 1,273,505; 20% is about 244,000 to 255,000). This stands in for "cached share below 20%" only while the hourly input volume stays near 1.2M tokens. With less traffic, a healthy cache could also fall below 250,000 cached tokens. With much more traffic, a broken cache could stay above it.
+
+The alert also has no environment filter, so it sums all environments of the project. It cannot evaluate baseline and fixed separately. The name says "ratio", but the rule measures the cached-token sum.
+
+**Retroactive check (the alert itself cannot evaluate the past).** Same query, run hour 2026-12-16 16:10 to 17:10 UTC, from `sentry explore --dataset spans`:
+
+| gen_ai.chat spans, run hour | Input tokens | Cached input tokens (alert aggregate) | Cached share | Sum below 250,000? | Share below 20%? |
+|---|---:|---:|---:|---|---|
+| environment:baseline | 1,221,083 | 12,023 | 1.0% | yes | yes |
+| environment:fixed | 1,273,505 | 690,746 | 54.2% | no | no |
+| all environments (what the alert sums) | 2,494,588 | 702,769 | 28.2% | no | no |
+
+Per environment, the sum separates baseline (would fire) from fixed (would not), and agrees with the ratio. Across all environments together, the fixed traffic's cached tokens keep the sum above 250,000, so the alert as configured would not have fired on this run hour.
+
+10-minute buckets, cached tokens (cached share):
+- baseline: 16:10 0 (0%), 16:20 0 (0%), 16:30 0 (0%), 16:40 0 (0%), 16:50 6,008 (2.5%), 17:00 6,015 (2.0%)
+- fixed: 16:10 203,358 (59.2%), 16:20 4,052 (24.3%), 16:30 80,721 (56.1%), 16:40 68,510 (49.0%), 16:50 169,114 (52.2%), 17:00 164,991 (53.9%)
+
+Reproduce the query:
+
+```
+sentry explore individual-es/cache-breaker-agent --dataset spans -F environment -F "count()" -F "sum(gen_ai.usage.input_tokens)" -F "sum(gen_ai.usage.cache_read.input_tokens)" -F "equation|sum(gen_ai.usage.cache_read.input_tokens) / sum(gen_ai.usage.input_tokens)" -q "span.op:gen_ai.chat" --period "2026-12-16T16:10:00Z..2026-12-16T17:10:00Z"
+```
+
 ## Reproduce
 
 ```bash
