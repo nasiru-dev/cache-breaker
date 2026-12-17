@@ -1,20 +1,24 @@
-# Screenshot checklist
+# Screenshot checklist (captured 2026-12-17)
 
-Org `individual-es`, project `cache-breaker-agent`. For every dashboard shot, set the date range to the run window **2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 2026-12-16 16:10 to 17:10 UTC** (absolute range). Numbers to look for come from evidence.md. Shots 1-8 map to the placeholders in post.md.
+Org `individual-es`, project `cache-breaker-agent`. Every window-based shot uses **2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 2026-12-16 16:10 to 17:10 UTC** (shown in the UI as "Dec 16, 5:10 PM-Dec 16, 6:10 PM"). All 14 shots are in `screenshots/` and were checked by eye.
 
-| # | Open | Filter / action | Must be visible | Matching numbers |
-|---:|---|---|---|---|
-| 1 | Dashboards → AI Agents → Overview | date range = run window, project cache-breaker-agent, all environments | Agent Runs, LLM Calls, Tokens Used widgets, and the traces table with the Total Cost column | 28 session traces (20 completed, 8 failed); LLM calls ≈ 337 successful plus 100 error chat spans from retries and failed attempts |
-| 2 | Dashboards → AI Agents → Models | environment:baseline | Token Types widget (and Model Cost) | cached ≈ 6,008 of 997,466 input (0.6%); Sentry cost USD 0.38118 |
-| 3 | Dashboards → AI Agents → Models | environment:fixed | the same widgets | cached ≈ 565,722 of 1,033,769 (54.7%); Sentry cost USD 0.24060 |
-| 4 | https://individual-es.sentry.io/explore/traces/trace/d5f6fd99f2914d259abde86eb5a687a3 | AI Spans tab | span tree: support_session baseline → invoke_agent ×8 → chat / execute_tool | 15 chat spans, 7 tool spans, 1 red tool span |
-| 5 | same trace | turn 2, first `chat gemini-3.5-flash-lite` span → attributes | `gen_ai.usage.input_tokens`, no `gen_ai.usage.cache_read.input_tokens`, `gen_ai.system_instructions` starting with 'Current time:' | input 6,181, cached 0, response id `I7gia4SmE67b1sgPi8uZKA` |
-| 6 | https://individual-es.sentry.io/explore/traces/trace/c29fdaf2dd2d42efa83d22039e446450 | turn 2, first chat span → attributes | `gen_ai.usage.cache_read.input_tokens` and system instructions starting with the handbook title | input 6,619, cached 4,044, response id `b7gia82JKenQ0_gPwZ3pkQU` |
-| 7 | Explore → Agents → Conversations | date range = run window; optional: environment filter | list with Messages, Errors, Cost, Tools columns | 28 conversations (20 completed); `cb-baseline-00-be0668b1` cost ≈ USD 0.03972, `cb-fixed-00-71b6abdc` cost ≈ USD 0.02504 |
-| 8 | Conversation detail `/explore/agents/conversations/cb-baseline-00-be0668b1/` (or search `cb-baseline-00-be0668b1` in Conversations) | Transcript tab, scroll to turn 5 | failed `lookup_order` row in error styling, argument KC-99999, result order_not_found | 1 error in the header |
-| 9 | Dashboards → AI Agents → Tools | date range = run window | Tool Calls and Tool Errors widgets; lookup_order row | lookup_order errors = 22 |
-| 10 | https://individual-es.sentry.io/explore/traces/trace/d5f6fd99f2914d259abde86eb5a687a3 → a chat span → 'View in Full Trace' | full trace view | the http.client child span under each chat span (POST generativelanguage.googleapis.com) with durations | per-call p50 baseline 2,196 ms vs fixed 2,864 ms (whole run) |
-| 11 | Issues | project cache-breaker-agent, date range = run window | the 429 / 503 errors captured during retries (if any), linked to their traces | see the retries line in evidence.md |
-| 12 (optional) | Explore → Traces | query span.op:gen_ai.chat, group or visualize by environment, sum of gen_ai.usage.cache_read.input_tokens | one chart with baseline vs fixed cache-read tokens | same totals as shots 2/3 |
+UI names as shown in Sentry: prebuilt dashboards **AI Agents Overview**, **AI Agents Model Details**, **AI Agents Tool Details**; the **Agent Activity** tab of a trace (next to Waterfall); **Explore → Agents** for conversations.
 
-Tips: hide the browser bookmarks bar, use a 1440 px wide window, crop to the widget, and keep the environment and date range filters visible in the shot so judges can see what was filtered.
+Dashboard totals cover all 28 traces in the window, including failed attempts and unpaired sessions. The headline uses the 9 completed pairs only. See "Dashboard reconciliation" in evidence.md.
+
+| # | File | Open | Filter / action | Visible in the shot | Numbers |
+|---:|---|---|---|---|---|
+| 1 | 01-agents-overview.png | Dashboards → AI Agents Overview | run window, all environments | LLM Calls, Tokens Used, tool-call chart, traces table (Errors, LLM Calls, Tool Calls, Total Tokens, Total Cost) | LLM Calls 435; Tokens Used 2,576,386 (window totals, all 28 traces) |
+| 2 | 02-models-baseline.png | Dashboards → AI Agents Model Details | environment:baseline | Model Cost, Tokens Used, Token Types, Models table | Input 1,221,083; Cached 12,023; Output 40,795; cost $0.465; 202 requests, 36 errors. Pairs only: 997,466 / 6,008 (0.6%), USD 0.38118 |
+| 3 | 03-models-fixed.png | Dashboards → AI Agents Model Details | environment:fixed | same widgets | Input 1,273,505; Cached 690,746; Output 41,003; cost $0.298; 233 requests, 63 errors. Pairs only: 1,033,769 / 565,722 (54.7%), USD 0.24060 |
+| 4 | 04-baseline-trace-ai-spans.png | trace d5f6fd99f2914d259abde86eb5a687a3 | Agent Activity tab | agent-turn tree with chat and tool spans; first chat span selected, System panel starts with "Current time: ..." | 46 spans, 0 issues, env baseline |
+| 5 | 05-baseline-chat-attrs.png | same trace | turn 2 first chat span a7d9be94ace6760b, Attributes filtered "tokens" | input/output/reasoning token attributes, no cache_read | input 6,181, output 242, reasoning 115, cached 0 |
+| 5b | 05b-baseline-chat-system-instructions.png | same span | Input tab | system instructions start with "Current time: 2026-12-16T16:11:11+00:00 \| request_id: ..." | |
+| 6 | 06-fixed-chat-attrs.png | trace c29fdaf2dd2d42efa83d22039e446450 | turn 2 first chat span 9f3c373fc755d361, Attributes filtered "tokens" | cache_read attribute present | input 6,619, cache_read 4,044, output 247 |
+| 6b | 06b-fixed-chat-system-instructions.png | same span | Input tab | system instructions start with "Kestrel Cycles - Customer Support Agent Handbook (v7.3)" | |
+| 7 | 07-conversations-list.png | Explore → Agents | run window, all environments | conversations list with duration, LLM calls, errors, cost, tools | 28 conversations in the window |
+| 8 | 08-conversation-tool-error.png | /explore/agents/conversations/cb-baseline-00-be0668b1/ | Transcript tab, turn 5 | failed lookup_order KC-99999 in red, agent asks to double-check, customer corrects to KC-10533 | header: LLM Calls 15, Tokens 109K, Cost $0.0397, Errors 1 |
+| 9 | 09-agents-tools.png | Dashboards → AI Agents Tool Details | run window | Tool Calls and Tool Errors widgets, Tools table | Tool Calls 162; Tool Errors 22 (all lookup_order) |
+| 10 | 10-full-trace-http.png | trace d5f6fd99f2914d259abde86eb5a687a3 | Waterfall tab | http.client child under each chat span; red failed lookup_order | root duration 1.22 min |
+| 11 | 11-issues.png | Issues | run window | CACHE-BREAKER-AGENT-3 ServerError "high demand" | 99 events (97 high demand + 2 deadline expired) |
+| 12 | 12-explore-cache-read.png | Explore → Traces | span.op:gen_ai.chat, sum(gen_ai.usage.cache_read.input_tokens), group by environment | aggregates table fixed vs baseline | 690K vs 12K |

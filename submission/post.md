@@ -42,9 +42,9 @@ Terminal replay of the real smoke run (2026-12-16, 17:03 WAT). The lines are the
 
 Video plan (what the recording should show, in order):
 1. Run `./scripts/smoke.sh gemini` in a terminal. Baseline calls print `cached=None`; fixed calls print `cached=4045`, `cached=6045`, ...
-2. Open the baseline trace in Sentry (AI Spans tab) and select a chat span: no cache-read tokens, and the system instructions start with the timestamp line.
+2. Open the baseline trace in Sentry (Agent Activity tab) and select a chat span: no cache-read tokens, and the system instructions start with the timestamp line.
 3. Open the fixed trace: the same span shows `gen_ai.usage.cache_read.input_tokens`, and the system instructions start with the handbook.
-4. Dashboards → AI Agents → Models, Token Types widget, environment:baseline, then environment:fixed.
+4. Dashboards → AI Agents Model Details, Token Types widget, environment:baseline, then environment:fixed.
 5. Explore → Agents → Conversations: open one conversation, scroll to the failed `lookup_order` call.
 
 ## Code
@@ -85,7 +85,7 @@ with sentry_sdk.start_span(name=f"execute_tool {fc.name}", attributes={
 
 - **Sessions:** each 8-turn session is one trace (root span `support_session <variant>`). `sentry_sdk.ai.set_conversation_id(session_id)` puts the same `gen_ai.conversation.id` on every AI span, so each session also appears in **Explore → Agents → Conversations**.
 - **Variants:** the Sentry `environment` is the variant, so every dashboard can be split with environment:baseline vs environment:fixed.
-- **Where I looked:** **Dashboards → AI Agents** (Overview, Models with its Token Types and Model Cost widgets, Tools), the **AI Spans** view of each trace, and **Conversations**.
+- **Where I looked:** the prebuilt **AI Agents Overview**, **AI Agents Model Details** (Token Types and Model Cost widgets) and **AI Agents Tool Details** dashboards, the **Agent Activity** tab of each trace, and **Explore → Agents** (Conversations).
 
 Independently of Sentry, the harness records every call's usage in CSV files. A script (`verify_sentry_run.py`) then reads the spans back from Sentry's API and compares them call by call: **28/28 sessions match exactly** on input, cached and output tokens, span counts, tool errors, conversation IDs and cost.
 
@@ -150,45 +150,78 @@ At paid-tier prices, that is about **USD 15.62 saved per 1,000 conversations** f
 
 ## Traces and Screenshots
 
+<!-- DEV NOTE: upload every image below (screenshots/*.png, charts/*.png, demo/smoke_replay.gif) to DEV's image uploader and replace each relative path (./screenshots/..., ./charts/..., ./demo/...) with the uploaded URL. Relative paths will not render in the published post. -->
+
 All 28 sessions, with trace links, conversation IDs, tokens and Sentry-vs-local cost, are in the evidence table (evidence.md in the repo). The screenshots use session 00, the first pair of the run, not a hand-picked one.
 
 - Baseline session 00: [d5f6fd99f2914d259abde86eb5a687a3](https://individual-es.sentry.io/explore/traces/trace/d5f6fd99f2914d259abde86eb5a687a3), conversation `cb-baseline-00-be0668b1`
 - Fixed session 00: [c29fdaf2dd2d42efa83d22039e446450](https://individual-es.sentry.io/explore/traces/trace/c29fdaf2dd2d42efa83d22039e446450), conversation `cb-fixed-00-71b6abdc`
 
-![SCREENSHOT 1: Dashboards → AI Agents → Overview for the run window](TODO)
-*Overview dashboard, date range 2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 2026-12-16 16:10 to 17:10 UTC: Agent Runs, LLM Calls, Tokens Used and the traces table with the Total Cost column. Baseline traces cost more for the same work.*
+![AI Agents Overview dashboard for the run window](./screenshots/01-agents-overview.png)
+*AI Agents Overview, 2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 16:10 to 17:10 UTC, all environments: **435 LLM Calls**, **2,576,386 Tokens Used**, and the traces table with spans, errors, LLM calls, tool calls, tokens and total cost per trace. These totals cover all 28 session traces in the window, including the 8 failed attempts. The headline numbers in the table above come from the 9 completed pairs only.*
 
-![SCREENSHOT 2: Models dashboard, Token Types, environment:baseline](TODO)
-*Models dashboard filtered to environment:baseline: the Token Types widget is almost all plain input tokens.*
+![Baseline trace d5f6fd99, Agent Activity tab](./screenshots/04-baseline-trace-ai-spans.png)
+*Baseline trace `d5f6fd99f2914d259abde86eb5a687a3`, **Agent Activity** tab: `Kestrel Support Agent` (`gen_ai.invoke_agent`) turns containing `gemini-3.5-flash-lite chat` and tool spans. The first chat span is selected, and its System panel starts with `Current time: 2026-12-16T16:11:00+00:00 | request_id: ...`.*
 
-![SCREENSHOT 3: Models dashboard, Token Types, environment:fixed](TODO)
-*The same widget filtered to environment:fixed: cached input is 54.7% of all input.*
+![Baseline trace, full trace waterfall with HTTP calls](./screenshots/10-full-trace-http.png)
+*The same baseline trace in the **Waterfall** view (root duration 1.22 min): under each chat span sits the `http.client` span for the `POST .../gemini-3.5-flash-lite:generateContent` request, and the `gen_ai.execute_tool` spans sit under the invoke_agent spans, including the red failed `lookup_order`.*
 
-![Input vs cached tokens per call, the twin of the Token Types widget](./charts/tokens_per_call.png)
+![Baseline chat span attributes, tokens filter](./screenshots/05-baseline-chat-attrs.png)
+*Baseline trace, turn 2, first chat span (`a7d9be94ace6760b`), Attributes filtered to "tokens": `gen_ai.usage.input_tokens` = **6,181**, output 242, reasoning 115, and **no `gen_ai.usage.cache_read.input_tokens`**, so Gemini served none of this prompt from cache. The span header reads "0% faster than avg, 3.67x" (a 3.67 s call).*
 
-![SCREENSHOT 4: Baseline trace, AI Spans view](TODO)
-*Trace `d5f6fd99f2914d259abde86eb5a687a3`: support_session → 8 invoke_agent spans → chat and execute_tool spans.*
+![Baseline chat span system instructions](./screenshots/05b-baseline-chat-system-instructions.png)
+*The same baseline span, Input tab: the system instructions start with `Current time: 2026-12-16T16:11:11+00:00 | request_id: 50160f94-...`, followed by the handbook. This first line changes on every call, so no two requests share a cacheable prefix.*
 
-![SCREENSHOT 5: Baseline chat span attributes](TODO)
-*A baseline chat span (turn 2): `gen_ai.usage.input_tokens` = 6,181 and no `cache_read` attribute; `gen_ai.system_instructions` starts with 'Current time: ...'.*
+![Fixed chat span attributes, tokens filter](./screenshots/06-fixed-chat-attrs.png)
+*Fixed trace `c29fdaf2dd2d42efa83d22039e446450`, turn 2, first chat span (`9f3c373fc755d361`), Attributes filtered to "tokens": `gen_ai.usage.input_tokens` = **6,619** and `gen_ai.usage.cache_read.input_tokens` = **4,044** (61.1%). The span header reads "90% faster than avg, 3.87x".*
 
-![SCREENSHOT 6: Fixed chat span attributes](TODO)
-*The same call in the fixed trace `c29fdaf2dd2d42efa83d22039e446450`: `gen_ai.usage.cache_read.input_tokens` = 4,044 of 6,619; the system instructions start with the handbook title.*
+![Fixed chat span system instructions](./screenshots/06b-fixed-chat-system-instructions.png)
+*The same fixed span, Input tab: the system instructions start directly with `Kestrel Cycles - Customer Support Agent Handbook (v7.3)`. The timestamp and request ID now arrive later, in the user message, so the prefix is stable.*
+
+![AI Agents Model Details, environment baseline](./screenshots/02-models-baseline.png)
+*AI Agents Model Details, environment:baseline: Token Types shows Input Tokens **1,221,083**, Cached Input Tokens **12,023** (1.0%) and Output Tokens 40,795; Model Cost **$0.465**; the Models table shows 202 requests and 36 errors. These are window totals for all 13 baseline traces: the 9 completed pairs (997,466 input, 6,008 cached, USD 0.38118), plus 2 completed baseline sessions with no fixed partner (218,485 input, 6,015 cached) and 2 failed attempts (5,132 input). The 9 pairs alone give **0.6%** cached.*
+
+![AI Agents Model Details, environment fixed](./screenshots/03-models-fixed.png)
+*AI Agents Model Details, environment:fixed: Token Types shows Input Tokens **1,273,505**, Cached Input Tokens **690,746** (54.2%) and Output Tokens 41,003; Model Cost **$0.298**; the Models table shows 233 requests and 63 errors. These totals cover all 15 fixed traces, including 6 failed attempts (239,736 input, 125,024 cached). The 9 completed pairs alone give 1,033,769 input, 565,722 cached (**54.7%**) and USD 0.24060. See the reconciliation below.*
+
+![Explore query: sum of cache-read tokens by environment](./screenshots/12-explore-cache-read.png)
+*Explore → Traces, query `span.op:gen_ai.chat`, sum of `gen_ai.usage.cache_read.input_tokens` grouped by environment: **690K** for fixed vs **12K** for baseline. These are the same window totals as the two Model Details shots (690,746 vs 12,023).*
+
+![Input vs cached tokens per call](./charts/tokens_per_call.png)
 
 ![Per-call latency](./charts/latency_per_call.png)
+
+**Why the dashboards show bigger totals than the table.** The dashboards count every span in the time window, so they include the 8 failed attempts and the 2 completed baseline sessions that had no fixed partner. Summing Sentry's spans trace by trace through the API reproduces the dashboard totals exactly:
+
+| Model Details, run window | Baseline | Fixed |
+|---|---:|---:|
+| 9 completed pairs (headline) | 997,466 input / 6,008 cached | 1,033,769 input / 565,722 cached |
+| + completed, no partner | 218,485 / 6,015 (2 sessions) | none |
+| + failed attempts | 5,132 / 0 (2 attempts) | 239,736 / 125,024 (6 attempts) |
+| = dashboard | 1,221,083 / 12,023 | 1,273,505 / 690,746 |
+
+For the last failed fixed attempt, one successful call (7,986 input tokens, 4,004 of them cached) finished at exactly 17:10:00 UTC and falls outside the window. The dashboard therefore counts one fewer successful call for that attempt than the local log.
 
 ## Bonus
 
 **Conversations.** Each session has a `gen_ai.conversation.id` such as `cb-baseline-00-be0668b1` and `cb-fixed-00-71b6abdc`. In **Explore → Agents → Conversations** the two variants sit side by side with their message count, errors and cost, and each detail page replays the full chat, tool calls included.
 
-![SCREENSHOT 7: Explore → Agents → Conversations list, run window](TODO)
-*Conversations list for the run window: 28 conversations (20 completed, 8 failed attempts); compare the Cost column of a cb-baseline-* row with a cb-fixed-* row.*
+![Explore → Agents conversations list, run window](./screenshots/07-conversations-list.png)
+*Explore → Agents, conversations list for the run window: each row is one conversation with its duration, LLM calls, traces/errors, cost and tools. Visible rows include `cb-baseline-00-be0668b1` (15 LLM calls, cost $0.0397) and `cb-fixed-00-71b6abdc` (cost $0.025), and some rows show cost <$0.01 (failed attempts). The supplementary run reused session indexes, so IDs such as `cb-fixed-00-51c408c1` and `cb-fixed-00-71b6abdc` are different sessions; the suffix makes each ID unique.*
 
-**A broken tool call.** On turn 5 the customer asks about `KC-99999`, an order that does not exist. `lookup_order` fails with `order_not_found`, and the `execute_tool` span turns red (once in every completed session; 22 failed `lookup_order` spans across all 28 traces of the run). The Tools dashboard counts it as a Tool Error. In the conversation transcript the failed call is styled as an error, followed by the model asking the customer to check the number. On turn 6 the customer corrects it to `KC-10533`.
+**A broken tool call.** On turn 5 the customer asks about `KC-99999`, an order that does not exist. `lookup_order` fails with `order_not_found`, and the `execute_tool` span turns red (once in every completed session; 22 failed `lookup_order` spans across all 28 traces of the run). The AI Agents Tool Details dashboard counts it as a Tool Error. In the conversation transcript the failed call is styled as an error, followed by the model asking the customer to check the number. On turn 6 the customer corrects it to `KC-10533`.
 
-![SCREENSHOT 8: Failed lookup_order span / Conversation transcript](TODO)
-*Conversation `cb-baseline-00-be0668b1`, Transcript tab: the `lookup_order` row with arguments `{"order_id": "KC-99999"}` and result `order_not_found` in error styling.*
+![Conversation cb-baseline-00-be0668b1 transcript with the failed lookup_order](./screenshots/08-conversation-tool-error.png)
+*Conversation `cb-baseline-00-be0668b1` (Dec 16, 5:11 PM WAT; header: LLM Calls 15, Tokens 109K, Cost $0.0397, Traces 1, Errors 1), Transcript tab: the customer asks "Can you also check KC-99999?", `lookup_order` with `order_id: "KC-99999"` is shown in red as failed, the agent asks the customer to double-check the number, and after "Sorry, typo. It's KC-10533." `lookup_order` succeeds.*
 
-**Wasted tokens.** The waste is the uncached input: baseline re-sent 991,458 tokens at full price versus 468,047 for fixed. That is about **58,157 tokens per conversation** paid at 10x the cached rate for nothing. The waste lives in the input tokens; output tokens barely change (-0.4%). Sentry already splits input from cached tokens, so an alert on cache_read / input for a prompt that should be static would catch this regression the day it ships.
+![AI Agents Tool Details dashboard](./screenshots/09-agents-tools.png)
+*AI Agents Tool Details, run window, all environments: **Tool Calls 162** (`lookup_order` 92, `create_ticket` 47, `check_refund_eligibility` 23) and **Tool Errors 22**, all of them `lookup_order`. That is one per completed session (20) plus 2 in failed attempts that got past turn 5.*
+
+**Retries are visible too.** The 503 storm shows up in Issues as one issue, `CACHE-BREAKER-AGENT-3` (ServerError, "This model is currently experiencing high demand"), with **99 events** in the run window: 97 "high demand" and 2 "Deadline expired" errors. Each one is an error `gen_ai.chat` span, which matches the 36 baseline + 63 fixed error chat spans in the window. The daily-quota 429 that ended the supplementary run came just after 17:10 UTC, so it is outside this window.
+
+![Issues feed, run window](./screenshots/11-issues.png)
+*Issues, run window: one issue, `CACHE-BREAKER-AGENT-3` ServerError "This model is currently experiencing high demand", 99 events.*
+
+**Wasted tokens.** The waste is the uncached input: baseline re-sent 991,458 tokens at full price versus 468,047 for fixed. That is about **58,157 tokens per conversation** paid at 10x the cached rate for nothing. The waste lives in the input tokens; output tokens barely change (-0.4%). Sentry already splits input from cached tokens (see the Explore query above), so an alert on cache_read / input for a prompt that should be static would catch this regression the day it ships.
 
 <!-- Don't forget to add a cover image if you want! -->

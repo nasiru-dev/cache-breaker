@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cache Breaker: end card</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0f14; color: #f2f3f5;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2vh 4vw; box-sizing: border-box; }
+  h1 { font-size: 5.2vw; margin: 0 0 1vh; letter-spacing: -0.02em; }
+  .sub { font-size: 2.1vw; color: #a9b0bd; margin-bottom: 4vh; }
+  table { border-collapse: collapse; font-size: 2.6vw; }
+  th, td { padding: 1.2vh 2.6vw; border-bottom: 1px solid #2a2f3a; }
+  th { color: #a9b0bd; font-weight: 600; font-size: 2vw; }
+  td.b { color: #ff7b72; font-weight: 700; }
+  td.f { color: #56d364; font-weight: 700; }
+  .big { margin-top: 4vh; font-size: 3.6vw; font-weight: 800; }
+  .big span { color: #56d364; }
+  .foot { margin-top: 3vh; font-size: 1.5vw; color: #7d8595; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cache Breaker</h1>
+  <div class="sub" style="max-width:92vw">A timestamp at the top of the system prompt broke Gemini prefix caching. Sentry traces showed it.</div>
+  <table>
+    <tr><th></th><th>Baseline</th><th>Fixed</th></tr>
+    <tr><td>Cache-hit ratio</td><td class="b">0.6%</td><td class="f">54.7%</td></tr>
+    <tr><td>Cost per session (paid-tier equivalent)</td><td class="b">USD 0.04235</td><td class="f">USD 0.02673</td></tr>
+    <tr><td>Uncached input tokens</td><td class="b">991,458</td><td class="f">468,047</td></tr>
+  </table>
+  <div class="big"><span>36.9% cheaper</span> per session, from moving one line</div>
+  <div class="foot">9 sessions per variant, gemini-3.5-flash-lite, traced with Sentry agent tracing. Sentry&rsquo;s gen_ai.cost matches these costs exactly.</div>
+</div>
+</body>
+</html>
