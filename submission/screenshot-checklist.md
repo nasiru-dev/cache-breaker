@@ -1,6 +1,6 @@
 # Screenshot checklist (captured 2026-12-17)
 
-Org `individual-es`, project `cache-breaker-agent`. Every window-based shot uses **2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 2026-12-16 16:10 to 17:10 UTC** (shown in the UI as "Dec 16, 5:10 PM-Dec 16, 6:10 PM"). All 14 shots are in `screenshots/` and were checked by eye.
+Org `individual-es`, project `cache-breaker-agent`. Every window-based shot uses **2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 2026-12-16 16:10 to 17:10 UTC** (shown in the UI as "Dec 16, 5:10 PM-Dec 16, 6:10 PM"). All 17 shots are in `screenshots/` and were checked by eye.
 
 UI names as shown in Sentry: prebuilt dashboards **AI Agents Overview**, **AI Agents Model Details**, **AI Agents Tool Details**; the **Agent Activity** tab of a trace (next to Waterfall); **Explore → Agents** for conversations.
 
@@ -22,3 +22,6 @@ Dashboard totals cover all 28 traces in the window, including failed attempts an
 | 10 | 10-full-trace-http.png | trace d5f6fd99f2914d259abde86eb5a687a3 | Waterfall tab | http.client child under each chat span; red failed lookup_order | root duration 1.22 min |
 | 11 | 11-issues.png | Issues | run window | CACHE-BREAKER-AGENT-3 ServerError "high demand" | 99 events (97 high demand + 2 deadline expired) |
 | 12 | 12-explore-cache-read.png | Explore → Traces | span.op:gen_ai.chat, sum(gen_ai.usage.cache_read.input_tokens), group by environment | aggregates table fixed vs baseline | 690K vs 12K |
+| 13 | 13-alert-baseline.png | Monitors, Metric, 11307334 (alert URL redirects to /monitors/11307334/) | Last 7 days | monitor name, chart, Detect panel (sum of cache_read, where span.op:gen_ai.chat, interval 1 hour, high below 250000, resolved above or equal to 250000), environment baseline, issue CACHE-BREAKER-AGENT-5 ongoing, last opened Dec 17, 4:47 PM | open only because the project is idle (hourly cached sum 0) |
+| 14 | 14-alert-fixed.png | Monitors, Metric, 11307431 (/monitors/11307431/) | Last 7 days | same panel, environment fixed, chart spike from the Dec 16 fixed run above 250000, issue CACHE-BREAKER-AGENT-6 ongoing, last opened Dec 17, 4:57 PM | same idle-hour caveat |
+| 15 | 15-explore-cache-by-environment.png | Explore, Traces | Dec 16, 4:10 PM to 5:10 PM UTC, span.op:gen_ai.chat, sum input tokens and sum cache_read, group by environment | aggregates table | displayed rounded: input 1.2M / 1.2M; cache_read 690K fixed, 12K baseline (exact 1,221,083 / 12,023 and 1,273,505 / 690,746) |

@@ -209,6 +209,10 @@ Each alert therefore watches the **sum of cached input tokens** over 1 hour on `
 - baseline: 16:10 0 (0%), 16:20 0 (0%), 16:30 0 (0%), 16:40 0 (0%), 16:50 6,008 (2.5%), 17:00 6,015 (2.0%)
 - fixed: 16:10 203,358 (59.2%), 16:20 4,052 (24.3%), 16:30 80,721 (56.1%), 16:40 68,510 (49.0%), 16:50 169,114 (52.2%), 17:00 164,991 (53.9%)
 
+**Currently open because the project is idle.** On 2026-12-17 the monitor pages showed both alerts firing: `CACHE-BREAKER-AGENT-5` (baseline monitor 11307334, opened Dec 17, 4:47 PM WAT, while that monitor still covered all environments) and `CACHE-BREAKER-AGENT-6` (fixed monitor 11307431, opened Dec 17, 4:57 PM WAT). No agent traffic has run since the experiment, so each monitor's hourly cached-token sum is 0, which is below 250,000. This is a real weakness of a sum-based stand-in: it fires on idle hours, when the cache is not broken, just unused. In production you'd pair it with a minimum-traffic condition or use a ratio once span alerts support equations. Both alerts are currently open only because the project is idle.
+
+The alert detail URLs above redirect to `/monitors/11307334/` and `/monitors/11307431/`. Screenshots: `screenshots/13-alert-baseline.png`, `screenshots/14-alert-fixed.png`, `screenshots/15-explore-cache-by-environment.png`.
+
 Reproduce the query:
 
 ```
