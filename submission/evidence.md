@@ -171,37 +171,39 @@ Per-pair cost delta (fixed - baseline, USD): -0.01468, -0.01970, -0.01914, -0.02
 
 N = 9 pairs is small. The intervals only resample these 9 pairs, so they describe variation between sessions of this one scripted conversation on this one day. They do not cover other prompts, traffic patterns, days or models.
 
-## Sentry metric alert: prompt-cache hit ratio
+## Sentry metric alerts: prompt-cache hit per environment
 
-Created on 2026-12-17 at 16:44 WAT (15:44 UTC), after the runs, with the authenticated Sentry CLI's API client (`sentry api`). It is the only change made in Sentry. No notification workflow is connected (`workflowIds: []`).
+Two metric alerts, one per environment, in project `cache-breaker-agent` (4512611809361920), org `individual-es`. Both were created after the runs, with the authenticated Sentry CLI. Neither has a notification workflow connected (`workflowIds: []`).
 
-- Detector ID: `11307334` (type `metric_issue`), project `cache-breaker-agent` (4512611809361920), org `individual-es`
-- URL: https://individual-es.sentry.io/issues/alerts/rules/details/11307334/ (private org)
-- Name: "Cache Breaker: prompt-cache hit ratio below 20%"
-- Created: `2026-12-17T15:44:32Z` (16:44 WAT), enabled, static threshold
-- Query: `span.op:gen_ai.chat`, dataset spans (events analytics platform), environment: all (no environment filter)
-- Window: 3600 s (1 h)
-- Aggregate: `sum(tags[gen_ai.usage.cache_read.input_tokens,number])`
-- Condition: critical when the aggregate is below 250,000; resolved when it is at least 250,000
+| | Baseline alert | Fixed alert |
+|---|---|---|
+| Detector ID | `11307334` | `11307431` |
+| URL (private org) | https://individual-es.sentry.io/issues/alerts/rules/details/11307334/ | https://individual-es.sentry.io/issues/alerts/rules/details/11307431/ |
+| Name | "Cache Breaker: prompt-cache hit below 20% (baseline)" | "Cache Breaker: prompt-cache hit below 20% (fixed)" |
+| Environment | `baseline` | `fixed` |
+| Type | `metric_issue`, enabled, static threshold | same |
+| Query | `span.op:gen_ai.chat`, dataset spans (events analytics platform) | same |
+| Window | 3600 s (1 h) | same |
+| Aggregate | `sum(tags[gen_ai.usage.cache_read.input_tokens,number])` | same |
+| Condition | critical when the aggregate is below 250,000; resolved when it is at least 250,000 | same |
 
-**Why it is not a ratio.** A ratio cannot be configured on this plan. The detector API rejected every equation:
+History:
+- `11307334` was created on 2026-12-17 at 16:44 WAT (15:44 UTC) as "Cache Breaker: prompt-cache hit ratio below 20%", with no environment filter.
+- On 2026-12-17 at 16:55 WAT (15:55 UTC) it was renamed and limited to the `baseline` environment. Nothing else in its definition changed.
+- `11307431` was created at 16:55 WAT (15:55 UTC) with the same definition, limited to the `fixed` environment.
+
+**Why they are not ratios.** A ratio cannot be configured on this plan. The detector API rejected every equation:
 - `equation|sum(gen_ai.usage.cache_read.input_tokens) / sum(gen_ai.usage.input_tokens)`: "Invalid Metric: Span monitors do not support equations."
 - The same equation with `tags[...]` syntax: same error.
-- The CLI's own create command, `sentry alert metrics create`, first failed with `{"dataSources":{"environment":["This field is required."]}}`, both without `--environment` and with `--environment ''`. Nothing was created by those attempts.
 
-The alert therefore watches the **sum of cached input tokens** over 1 hour on `gen_ai.chat` spans. The threshold of 250,000 is about 20% of the input tokens that `gen_ai.chat` spans recorded per environment in the run hour (baseline 1,221,083, fixed 1,273,505; 20% is about 244,000 to 255,000). This stands in for "cached share below 20%" only while the hourly input volume stays near 1.2M tokens. With less traffic, a healthy cache could also fall below 250,000 cached tokens. With much more traffic, a broken cache could stay above it.
+Each alert therefore watches the **sum of cached input tokens** over 1 hour on `gen_ai.chat` spans in its own environment. The threshold of 250,000 is a stand-in for 20% at this traffic level: each environment logged about 1.2M input tokens on `gen_ai.chat` spans in the run hour (baseline 1,221,083, fixed 1,273,505; 20% is about 244,000 to 255,000). It stands in for "cached share below 20%" only while the hourly input volume stays near 1.2M tokens. With less traffic, a healthy cache could also fall below 250,000 cached tokens. With much more traffic, a broken cache could stay above it.
 
-The alert also has no environment filter, so it sums all environments of the project. It cannot evaluate baseline and fixed separately. The name says "ratio", but the rule measures the cached-token sum.
-
-**Retroactive check (the alert itself cannot evaluate the past).** Same query, run hour 2026-12-16 16:10 to 17:10 UTC, from `sentry explore --dataset spans`:
+**Retroactive check (the alerts were created after the runs and cannot evaluate the past).** Same query, run hour 2026-12-16 16:10 to 17:10 UTC, from `sentry explore --dataset spans`, grouped by environment:
 
 | gen_ai.chat spans, run hour | Input tokens | Cached input tokens (alert aggregate) | Cached share | Sum below 250,000? | Share below 20%? |
 |---|---:|---:|---:|---|---|
-| environment:baseline | 1,221,083 | 12,023 | 1.0% | yes | yes |
-| environment:fixed | 1,273,505 | 690,746 | 54.2% | no | no |
-| all environments (what the alert sums) | 2,494,588 | 702,769 | 28.2% | no | no |
-
-Per environment, the sum separates baseline (would fire) from fixed (would not), and agrees with the ratio. Across all environments together, the fixed traffic's cached tokens keep the sum above 250,000, so the alert as configured would not have fired on this run hour.
+| environment:baseline (alert 11307334) | 1,221,083 | 12,023 | 1.0% | yes, would fire | yes |
+| environment:fixed (alert 11307431) | 1,273,505 | 690,746 | 54.2% | no, would not fire | no |
 
 10-minute buckets, cached tokens (cached share):
 - baseline: 16:10 0 (0%), 16:20 0 (0%), 16:30 0 (0%), 16:40 0 (0%), 16:50 6,008 (2.5%), 17:00 6,015 (2.0%)
