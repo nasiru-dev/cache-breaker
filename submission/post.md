@@ -1,6 +1,6 @@
 ---
 title: The Timestamp That Ate My Cache: Sentry traces showed 0.6% cache hits, a one-line fix made my Gemini agent 37% cheaper
-published: false
+published: true
 tags: devchallenge, sentrychallenge
 ---
 
