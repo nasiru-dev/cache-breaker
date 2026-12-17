@@ -33,7 +33,7 @@ I ran both variants as a controlled experiment: **9 sessions each, 8 turns per s
 
 ## Demo
 
-<!-- TODO: upload the 60-90 s screen recording (plan below) and paste its YouTube / Loom link on its own line here so DEV embeds it. -->
+<!-- TODO: upload submission/demo/cache_breaker_demo.mp4 and paste its YouTube / Loom link on its own line here so DEV embeds it. -->
 **VIDEO: TODO (link)**
 
 <!-- Upload this file to YouTube or Loom, then put the link above: submission/demo/cache_breaker_demo.mp4 (73.3 s, 1920x1080, H.264, silent). It is built from the 14 s terminal replay plus real browser captures of the Sentry UI with slow zooms, burned-in captions and a "Real Sentry data · captured from browser" label. -->
@@ -44,8 +44,7 @@ Terminal replay of the real smoke run (2026-12-16, 17:03 WAT). The lines are the
 
 ## Code
 
-<!-- TODO: replace with the public repo URL if you publish it. -->
-Repository: **TODO: https://github.com/<you>/cache-breaker** (MIT). A mock mode runs without any API key and checks the Sentry spans locally.
+Repository: [github.com/nasiru-dev/cache-breaker](https://github.com/nasiru-dev/cache-breaker) (MIT). A mock mode runs without any API key and checks the Sentry spans locally.
 
 ## How I Traced My Agent with Sentry
 
