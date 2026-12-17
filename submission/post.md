@@ -96,7 +96,7 @@ With both variants traced, the trail went like this. The screenshots use session
 **Clue 1: the dashboards.** The AI Agents Overview for the run window looks unremarkable: model calls, tokens, a traces table.
 
 ![AI Agents Overview dashboard for the run window](./screenshots/01-agents-overview.png)
-*AI Agents Overview, 2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 16:10 to 17:10 UTC, all environments: **435 LLM Calls**, **2,576,386 Tokens Used**, and the traces table with spans, errors, LLM calls, tool calls, tokens and total cost per trace. These totals cover all 28 session traces in the window, including the 8 failed attempts. The headline numbers in the table above come from the 9 completed pairs only.*
+*AI Agents Overview, 2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 16:10 to 17:10 UTC, all environments: **435 LLM Calls**, **2,576,386 Tokens Used**, and the traces table with spans, errors, LLM calls, tool calls, tokens and total cost per trace. These totals cover all 28 session traces in the window, including the 8 failed attempts. The headline numbers in the results table later in this post come from the 9 completed pairs only.*
 
 Split by environment, the AI Agents Model Details dashboards tell a different story. Input tokens are about the same in both environments, but cached input tokens are near zero for baseline and a large share for fixed. An Explore query that sums cache-read tokens by environment shows the same gap.
 
