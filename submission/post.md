@@ -6,6 +6,12 @@ tags: devchallenge, sentrychallenge
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
+The most expensive AI bugs don't throw 500s. The agent answers politely, the tool calls that fail are the expected ones, and the token totals look normal. Meanwhile the prompt cache is quietly at 0.6%.
+
+That is what happened to Kes, the support agent in this entry. A single line at the top of its system prompt, a timestamp and a request ID, stopped Gemini from reusing the cached handbook. Nothing in the answers gave it away.
+
+Sentry's agent traces did. This post follows that trail: from the dashboards, to one chat span, to the first line of the system prompt, and then to the one-line fix and what it changed.
+
 ## What I Built
 
 **Cache Breaker** is a support agent with one bug of a kind that is easy to ship and hard to notice. Nothing errors, the answers look fine and the token totals look normal, but the bill goes up. Sentry's agent traces show it in a couple of clicks.
@@ -83,6 +89,66 @@ with sentry_sdk.start_span(name=f"execute_tool {fc.name}", attributes={
 
 Independently of Sentry, the harness records every call's usage in CSV files. A script (`verify_sentry_run.py`) then reads the spans back from Sentry's API and compares them call by call: **28/28 sessions match exactly** on input, cached and output tokens, span counts, tool errors, conversation IDs and cost.
 
+### Following the clues
+
+With both variants traced, the trail went like this. The screenshots use session 00, the first pair of the run, not a hand-picked one.
+
+**Clue 1: the dashboards.** The AI Agents Overview for the run window looks unremarkable: model calls, tokens, a traces table.
+
+![AI Agents Overview dashboard for the run window](./screenshots/01-agents-overview.png)
+*AI Agents Overview, 2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 16:10 to 17:10 UTC, all environments: **435 LLM Calls**, **2,576,386 Tokens Used**, and the traces table with spans, errors, LLM calls, tool calls, tokens and total cost per trace. These totals cover all 28 session traces in the window, including the 8 failed attempts. The headline numbers in the table above come from the 9 completed pairs only.*
+
+Split by environment, the AI Agents Model Details dashboards tell a different story. Input tokens are about the same in both environments, but cached input tokens are near zero for baseline and a large share for fixed. An Explore query that sums cache-read tokens by environment shows the same gap.
+
+![AI Agents Model Details, environment baseline](./screenshots/02-models-baseline.png)
+*AI Agents Model Details, environment:baseline: Token Types shows Input Tokens **1,221,083**, Cached Input Tokens **12,023** (1.0%) and Output Tokens 40,795; Model Cost **$0.465**; the Models table shows 202 requests and 36 errors. These are window totals for all 13 baseline traces: the 9 completed pairs (997,466 input, 6,008 cached, USD 0.38118), plus 2 completed baseline sessions with no fixed partner (218,485 input, 6,015 cached) and 2 failed attempts (5,132 input). The 9 pairs alone give **0.6%** cached.*
+
+![AI Agents Model Details, environment fixed](./screenshots/03-models-fixed.png)
+*AI Agents Model Details, environment:fixed: Token Types shows Input Tokens **1,273,505**, Cached Input Tokens **690,746** (54.2%) and Output Tokens 41,003; Model Cost **$0.298**; the Models table shows 233 requests and 63 errors. These totals cover all 15 fixed traces, including 6 failed attempts (239,736 input, 125,024 cached). The 9 completed pairs alone give 1,033,769 input, 565,722 cached (**54.7%**) and USD 0.24060. See the reconciliation below.*
+
+![Explore query: sum of cache-read tokens by environment](./screenshots/12-explore-cache-read.png)
+*Explore → Traces, query `span.op:gen_ai.chat`, sum of `gen_ai.usage.cache_read.input_tokens` grouped by environment: **690K** for fixed vs **12K** for baseline. These are the same window totals as the two Model Details shots (690,746 vs 12,023).*
+
+![Explore, gen_ai.chat spans, Dec 16, 4:10 PM to 5:10 PM UTC, grouped by environment: sum of input tokens is 1.2M for both; sum of cache-read tokens is 690K for fixed and 12K for baseline (the table rounds; exact values 690,746 and 12,023).](./screenshots/15-explore-cache-by-environment.png)
+
+**Clue 2: one chat span.** I opened baseline session 00 and went to its first chat span of turn 2. Its attributes show the input tokens, but `gen_ai.usage.cache_read.input_tokens` is missing, which means Gemini served none of this prompt from cache.
+
+![Baseline trace d5f6fd99, Agent Activity tab](./screenshots/04-baseline-trace-ai-spans.png)
+*Baseline trace `d5f6fd99f2914d259abde86eb5a687a3`, **Agent Activity** tab: `Kestrel Support Agent` (`gen_ai.invoke_agent`) turns containing `gemini-3.5-flash-lite chat` and tool spans. The first chat span is selected, and its System panel starts with `Current time: 2026-12-16T16:11:00+00:00 | request_id: ...`.*
+
+![Baseline trace, full trace waterfall with HTTP calls](./screenshots/10-full-trace-http.png)
+*The same baseline trace in the **Waterfall** view (root duration 1.22 min): under each chat span sits the `http.client` span for the `POST .../gemini-3.5-flash-lite:generateContent` request, and the `gen_ai.execute_tool` spans sit under the invoke_agent spans, including the red failed `lookup_order`.*
+
+![Baseline chat span attributes, tokens filter](./screenshots/05-baseline-chat-attrs.png)
+*Baseline trace, turn 2, first chat span (`a7d9be94ace6760b`), Attributes filtered to "tokens": `gen_ai.usage.input_tokens` = **6,181**, output 242, reasoning 115, and **no `gen_ai.usage.cache_read.input_tokens`**, so Gemini served none of this prompt from cache. The span header reads "0% faster than avg, 3.67x" (a 3.67 s call).*
+
+**Clue 3: the first line of the system prompt.** The same span's Input tab shows the system instructions, and they start with `Current time: ... | request_id: ...`. That line changes on every call, so no two requests share a cacheable prefix.
+
+![Baseline chat span system instructions](./screenshots/05b-baseline-chat-system-instructions.png)
+*The same baseline span, Input tab: the system instructions start with `Current time: 2026-12-16T16:11:11+00:00 | request_id: 50160f94-...`, followed by the handbook. This first line changes on every call, so no two requests share a cacheable prefix.*
+
+**The fix: move the line.** Keep the system instruction byte-identical and move the dynamic context to the end of the user message, after everything that can be cached:
+
+```diff
+ def system_instruction(variant, ctx):
+-    return request_header(ctx) + "\n\n" + HANDBOOK
++    return HANDBOOK
+
+ def user_text(variant, text, ctx):
+-    return text
++    return f"{text}\n\n<request_context>\n{request_header(ctx)}\n</request_context>"
+```
+
+The model still sees the time and request ID. It just sees them after the cacheable prefix.
+
+**Clue 4: the same span after the fix.** In fixed session 00, the matching turn-2 chat span now carries `gen_ai.usage.cache_read.input_tokens` = **4,044** of **6,619** input tokens. The baseline span sent **6,181 input tokens with 0 cached**. The fixed span's system instructions start directly with the handbook.
+
+![Fixed chat span attributes, tokens filter](./screenshots/06-fixed-chat-attrs.png)
+*Fixed trace `c29fdaf2dd2d42efa83d22039e446450`, turn 2, first chat span (`9f3c373fc755d361`), Attributes filtered to "tokens": `gen_ai.usage.input_tokens` = **6,619** and `gen_ai.usage.cache_read.input_tokens` = **4,044** (61.1%). The span header reads "90% faster than avg, 3.87x".*
+
+![Fixed chat span system instructions](./screenshots/06b-fixed-chat-system-instructions.png)
+*The same fixed span, Input tab: the system instructions start directly with `Kestrel Cycles - Customer Support Agent Handbook (v7.3)`. The timestamp and request ID now arrive later, in the user message, so the prefix is stable.*
+
 ## What the Traces Showed
 
 ### 1. How the agent performs
@@ -98,29 +164,20 @@ At first glance both variants look identical: same model, same number of model c
 
 **Did the fix change the answers?** I checked afterwards, without re-running anything: Sentry stores each chat span's output (`gen_ai.output.messages`), so I pulled the final reply of every turn of the 9 paired sessions from Sentry and scored it against a short checklist. The checks were: the order status matches the `lookup_order` result, refund handling follows the policy, the KC-99999 typo is caught and the agent asks for the right number, no invented order data, and tone. Most of this is deterministic comparison with the tool results recorded on the tool spans; the rest is a rubric read of all 144 replies. Both variants passed all five checks in all 9 sessions (45 of 45 checks each), and both made the same tool calls. The small slips cut both ways: a recap shortened the refund timing in 3 baseline sessions and 1 fixed one, and the fixed sessions more often used the customer's first name, which the handbook allows only if the customer gave it. This is one scripted conversation, so it shows the fix did not break these answers, not that quality is identical in general. Details: "Answer quality: baseline vs fixed" in evidence.md; the replies are in submission/quality/.
 
+Across the 9 sessions per variant, the cached share went from **0.6%** to **54.7%**, and the cost per session fell by **36.9%** (95% CI -40.6% to -32.7%). Uncached input tokens fell by **52.8%**. The full comparison is in "3. How I fixed it" below.
+
+
 ### 2. What went wrong
 
 The difference is in one attribute. On baseline chat spans, `gen_ai.usage.cache_read.input_tokens` is missing, which means Gemini reported zero cached tokens. Open the span's system instructions and the cause is the first line: `Current time: ... | request_id: ...`, different on every turn. In the Models dashboard's **Token Types** widget, baseline is almost entirely uncached input.
 
-Example: session 00, first model call of turn 2. Baseline sent **6,181 input tokens with 0 cached**. Fixed sent **6,619 with 4,044 cached**.
+Example: session 00, first model call of turn 2. Baseline sent **6,181 input tokens with 0 cached**. Fixed sent **6,619 with 4,044 cached**. The screenshots of both spans are in "Following the clues" above.
 
 ![Prompt-cache hit ratio per turn](./charts/cached_ratio_per_turn.png)
 
 ### 3. How I fixed it
 
-Keep the system instruction byte-identical and move the dynamic context to the end of the user message, after everything that can be cached:
-
-```diff
- def system_instruction(variant, ctx):
--    return request_header(ctx) + "\n\n" + HANDBOOK
-+    return HANDBOOK
-
- def user_text(variant, text, ctx):
--    return text
-+    return f"{text}\n\n<request_context>\n{request_header(ctx)}\n</request_context>"
-```
-
-The model still sees the time and request ID. It just sees them after the cacheable prefix. Results over 9 sessions per variant:
+The fix is the one shown above: the system instruction is just the handbook, and the timestamp and request ID move to the end of the user message. Results over 9 sessions per variant:
 
 | Metric | Baseline | Fixed | Change |
 |---|---:|---:|---:|
@@ -148,44 +205,16 @@ A paired bootstrap over the 9 pairs (10,000 resamples) puts the 95% CI for the c
 
 ## Traces and Screenshots
 
-<!-- DEV NOTE: upload every image below (screenshots/*.png, charts/*.png, demo/smoke_replay.gif) to DEV's image uploader and replace each relative path (./screenshots/..., ./charts/..., ./demo/...) with the uploaded URL. Relative paths will not render in the published post. -->
+<!-- DEV NOTE: upload every image in this post (screenshots/*.png, charts/*.png, demo/smoke_replay.gif) to DEV's image uploader and replace each relative path (./screenshots/..., ./charts/..., ./demo/...) with the uploaded URL. Relative paths will not render in the published post. -->
 
 All 28 sessions, with trace IDs, conversation IDs, tokens and Sentry-vs-local cost, are in the evidence table (evidence.md in the repo). The screenshots use session 00, the first pair of the run, not a hand-picked one.
 
-The Sentry org is private, so the trace IDs are listed as plain IDs, not links. They are there so readers can match them to the screenshots below and to `results/real/20261216-181019-combined/sessions.csv` in the repo. Every claim in this post is backed by a screenshot or a file in the repo.
+The Sentry org is private, so the trace IDs are listed as plain IDs, not links. They are there so readers can match them to the screenshots in this post and to `results/real/20261216-181019-combined/sessions.csv` in the repo. Every claim in this post is backed by a screenshot or a file in the repo.
 
 - Baseline session 00: trace `d5f6fd99f2914d259abde86eb5a687a3`, conversation `cb-baseline-00-be0668b1`
 - Fixed session 00: trace `c29fdaf2dd2d42efa83d22039e446450`, conversation `cb-fixed-00-71b6abdc`
 
-![AI Agents Overview dashboard for the run window](./screenshots/01-agents-overview.png)
-*AI Agents Overview, 2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 16:10 to 17:10 UTC, all environments: **435 LLM Calls**, **2,576,386 Tokens Used**, and the traces table with spans, errors, LLM calls, tool calls, tokens and total cost per trace. These totals cover all 28 session traces in the window, including the 8 failed attempts. The headline numbers in the table above come from the 9 completed pairs only.*
-
-![Baseline trace d5f6fd99, Agent Activity tab](./screenshots/04-baseline-trace-ai-spans.png)
-*Baseline trace `d5f6fd99f2914d259abde86eb5a687a3`, **Agent Activity** tab: `Kestrel Support Agent` (`gen_ai.invoke_agent`) turns containing `gemini-3.5-flash-lite chat` and tool spans. The first chat span is selected, and its System panel starts with `Current time: 2026-12-16T16:11:00+00:00 | request_id: ...`.*
-
-![Baseline trace, full trace waterfall with HTTP calls](./screenshots/10-full-trace-http.png)
-*The same baseline trace in the **Waterfall** view (root duration 1.22 min): under each chat span sits the `http.client` span for the `POST .../gemini-3.5-flash-lite:generateContent` request, and the `gen_ai.execute_tool` spans sit under the invoke_agent spans, including the red failed `lookup_order`.*
-
-![Baseline chat span attributes, tokens filter](./screenshots/05-baseline-chat-attrs.png)
-*Baseline trace, turn 2, first chat span (`a7d9be94ace6760b`), Attributes filtered to "tokens": `gen_ai.usage.input_tokens` = **6,181**, output 242, reasoning 115, and **no `gen_ai.usage.cache_read.input_tokens`**, so Gemini served none of this prompt from cache. The span header reads "0% faster than avg, 3.67x" (a 3.67 s call).*
-
-![Baseline chat span system instructions](./screenshots/05b-baseline-chat-system-instructions.png)
-*The same baseline span, Input tab: the system instructions start with `Current time: 2026-12-16T16:11:11+00:00 | request_id: 50160f94-...`, followed by the handbook. This first line changes on every call, so no two requests share a cacheable prefix.*
-
-![Fixed chat span attributes, tokens filter](./screenshots/06-fixed-chat-attrs.png)
-*Fixed trace `c29fdaf2dd2d42efa83d22039e446450`, turn 2, first chat span (`9f3c373fc755d361`), Attributes filtered to "tokens": `gen_ai.usage.input_tokens` = **6,619** and `gen_ai.usage.cache_read.input_tokens` = **4,044** (61.1%). The span header reads "90% faster than avg, 3.87x".*
-
-![Fixed chat span system instructions](./screenshots/06b-fixed-chat-system-instructions.png)
-*The same fixed span, Input tab: the system instructions start directly with `Kestrel Cycles - Customer Support Agent Handbook (v7.3)`. The timestamp and request ID now arrive later, in the user message, so the prefix is stable.*
-
-![AI Agents Model Details, environment baseline](./screenshots/02-models-baseline.png)
-*AI Agents Model Details, environment:baseline: Token Types shows Input Tokens **1,221,083**, Cached Input Tokens **12,023** (1.0%) and Output Tokens 40,795; Model Cost **$0.465**; the Models table shows 202 requests and 36 errors. These are window totals for all 13 baseline traces: the 9 completed pairs (997,466 input, 6,008 cached, USD 0.38118), plus 2 completed baseline sessions with no fixed partner (218,485 input, 6,015 cached) and 2 failed attempts (5,132 input). The 9 pairs alone give **0.6%** cached.*
-
-![AI Agents Model Details, environment fixed](./screenshots/03-models-fixed.png)
-*AI Agents Model Details, environment:fixed: Token Types shows Input Tokens **1,273,505**, Cached Input Tokens **690,746** (54.2%) and Output Tokens 41,003; Model Cost **$0.298**; the Models table shows 233 requests and 63 errors. These totals cover all 15 fixed traces, including 6 failed attempts (239,736 input, 125,024 cached). The 9 completed pairs alone give 1,033,769 input, 565,722 cached (**54.7%**) and USD 0.24060. See the reconciliation below.*
-
-![Explore query: sum of cache-read tokens by environment](./screenshots/12-explore-cache-read.png)
-*Explore → Traces, query `span.op:gen_ai.chat`, sum of `gen_ai.usage.cache_read.input_tokens` grouped by environment: **690K** for fixed vs **12K** for baseline. These are the same window totals as the two Model Details shots (690,746 vs 12,023).*
+The screenshots are placed with each clue in "How I Traced My Agent with Sentry", and with the conversations, tool error, retries and alerts in "Bonus". The two charts below show input against cached tokens per call, and per-call latency.
 
 ![Input vs cached tokens per call](./charts/tokens_per_call.png)
 
@@ -230,6 +259,10 @@ In production you'd pair a sum-based alert like this with a minimum-traffic cond
 
 ![Monitor 11307431, "Cache Breaker: prompt-cache hit below 20% (fixed)": same definition, environment fixed. The chart shows the cached-token spike from the Dec 16 fixed run above the 250000 line, then the drop to 0 once traffic stopped. Its issue CACHE-BREAKER-AGENT-6 is ongoing, opened Dec 17, 4:57 PM.](./screenshots/14-alert-fixed.png)
 
-![Explore, gen_ai.chat spans, Dec 16, 4:10 PM to 5:10 PM UTC, grouped by environment: sum of input tokens is 1.2M for both; sum of cache-read tokens is 690K for fixed and 12K for baseline (the table rounds; exact values 690,746 and 12,023).](./screenshots/15-explore-cache-by-environment.png)
+### A checklist for your own agents
+
+1. **Nothing per-request in the first tokens of the prompt.** Keep timestamps, request IDs, user names and session data out of the start of the system instruction. Put them at the end of the user message instead.
+2. **Check `gen_ai.usage.cache_read.input_tokens` on your `gen_ai.chat` spans.** If a prompt that should be static shows no cache reads, open the span's input and look at its first line.
+3. **Alert on it.** Watch cached input tokens per environment, so a prompt change that breaks the cache shows up as an issue instead of only on the bill. Remember that a sum-based stand-in also fires when traffic is idle.
 
 <!-- Don't forget to add a cover image if you want! -->
