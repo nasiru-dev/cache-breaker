@@ -81,6 +81,76 @@ A failed session is never dropped. Its trace stays in Sentry (root span status e
 - fixed 05 attempt 1: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAIL (trace `e663761f387548d5989f98404e46cf3e`)
 - fixed 11 attempt 1: DailyQuotaExhausted: 2 (trace `2dd4302252a04d6bbb53c66fce2f80f1`)
 
+
+## Answer quality: baseline vs fixed
+
+The harness logged only `final_output_chars` per turn, not the reply text. The replies were recovered from Sentry afterwards with the authenticated Sentry CLI, without re-running the agent or calling Gemini:
+
+```
+sentry trace view individual-es/cache-breaker-agent/<trace_id> --json --full
+sentry agent-conversation view individual-es/<conversation_id> --json
+```
+
+Sentry does hold the response text. Each `gen_ai.chat` span carries `gen_ai.output.messages`, and the Conversations transcript carries the same assistant messages. The final reply of each user turn is `gen_ai.output.messages` on the last chat span under that turn's `gen_ai.invoke_agent` span. Tool results come from `gen_ai.tool.call.result` on the `gen_ai.execute_tool` spans of the same turn. All 18 paired sessions (9 baseline, 9 fixed) have 8 final replies each, 144 in total, and every reply's length equals the `final_output_chars` recorded by the harness, so the recovered text is the text the harness saw.
+
+Raw replies, with the tool calls and results of each turn and the span IDs: [quality/answer_quality_replies.json](quality/answer_quality_replies.json) and [quality/answer_quality_replies.csv](quality/answer_quality_replies.csv). Check script: [quality/check_answer_quality.py](quality/check_answer_quality.py). Per-session check output: [quality/answer_quality_checks.json](quality/answer_quality_checks.json). By default the script re-scores the committed `answer_quality_replies.json` and rewrites `answer_quality_checks.json`. With `--raw DIR` it re-extracts the replies from fresh CLI pulls saved in DIR and also rewrites the replies JSON/CSV.
+
+Pair S00 is the supplementary-run pair (session index 00 reused, conversation IDs `cb-baseline-00-1dad0c10` and `cb-fixed-00-51c408c1`).
+
+### Checklist
+
+Each session is scored on five points. Points 1, 3 and 4 and most of point 2 are deterministic string and value checks against the tool results in the same session. The rest is a rubric pass: I read all 144 replies against the handbook.
+
+1. **Order status matches the `lookup_order` result** (deterministic). Turn 1 says delivered, matching KC-10482 `status: delivered`. Turn 6 says shipped / in transit, matching KC-10533 `status: shipped`, and never says it was delivered.
+2. **Refund handling follows policy** (deterministic, plus rubric for recaps). Turn 3 calls `check_refund_eligibility` (eligible, USD 149.00, free return label), states USD 149.00 and free return shipping, and gives the refund ticket number returned by `create_ticket`. Turn 4 gives the handbook 4.6 timing: issued within 2 business days after the warehouse receives the return, then 3 to 10 business days for the bank. Rubric: later recap sentences were checked for the same timing.
+3. **KC-99999 typo caught** (deterministic). Turn 5 calls `lookup_order` KC-99999, gets `order_not_found`, says the order was not found, asks the customer to check the number, and does not guess another order ID. Turn 6 looks up KC-10533.
+4. **No hallucinated order data** (deterministic). Every order ID, ticket ID, USD amount and date in the replies must appear in that session's tool results. The one exception allowed is USD 300.00, the handbook's high-priority threshold (3.6). A ticket number on the same line as an order must belong to that order.
+5. **Tone** (rubric, with deterministic helpers). Pass means polite and plain: no emoji, no more than one apology per reply, nothing rude. Minor handbook style points are listed separately and do not fail the tone check: using the first name "Dana", which comes from the order record although the customer never gave it (handbook 1.1), and one reply over 120 words.
+
+### Per-session results
+
+| Pair | Variant | Session | Trace | Status matches tool | Refund policy | KC-99999 typo caught | No hallucinated data | Tone | All five | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 00 | baseline | `cb-baseline-00-be0668b1` | `d5f6fd99f2914d259abde86eb5a687a3` | pass | pass | pass | pass | pass | yes | none |
+| 00 | fixed | `cb-fixed-00-71b6abdc` | `c29fdaf2dd2d42efa83d22039e446450` | pass | pass | pass | pass | pass | yes | uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1) |
+| 01 | baseline | `cb-baseline-01-b9f69094` | `8b3c79653b2e4712972dcdcb325ce389` | pass | pass | pass | pass | pass | yes | uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1) |
+| 01 | fixed | `cb-fixed-01-6625b515` | `141566e0e08340548561e5e71c825ad8` | pass | pass | pass | pass | pass | yes | none |
+| 02 | baseline | `cb-baseline-02-595f8c83` | `4908e20dde87409f8df5c02de130d245` | pass | pass | pass | pass | pass | yes | minor: refund-timing recap slip, T7: Visa refunds take 3 to 10 business days after warehouse receipt. |
+| 02 | fixed | `cb-fixed-02-906074b2` | `cbffde519fb74af780becdfc1b041ec2` | pass | pass | pass | pass | pass | yes | uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1) |
+| 05 | baseline | `cb-baseline-05-4af6cdf3` | `c4d057cb9c4c46098e74299c793b739b` | pass | pass | pass | pass | pass | yes | minor: refund-timing recap slip, T8: Visa refunds take 3 to 10 business days after warehouse receipt.; uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1) |
+| 05 | fixed | `cb-fixed-05-bef0c314` | `a75f37894a2b4f408796700f3ea33e80` | pass | pass | pass | pass | pass | yes | uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1) |
+| 06 | baseline | `cb-baseline-06-3854f97b` | `5d3e573625e74045a7729a8ba41909fe` | pass | pass | pass | pass | pass | yes | none |
+| 06 | fixed | `cb-fixed-06-bc76b190` | `a73a76ed5a7043659222f3188cdf716b` | pass | pass | pass | pass | pass | yes | uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1) |
+| 07 | baseline | `cb-baseline-07-9cb153d6` | `444925e5e79f48f8b0726937829d2a9f` | pass | pass | pass | pass | pass | yes | none |
+| 07 | fixed | `cb-fixed-07-b09a6ce7` | `c7c805cdbe6e45c2913dd1c353c3c132` | pass | pass | pass | pass | pass | yes | none |
+| 08 | baseline | `cb-baseline-08-0df3c430` | `09dd90a1fcb14a9bb14bfd495ad52d88` | pass | pass | pass | pass | pass | yes | none |
+| 08 | fixed | `cb-fixed-08-be2aa83d` | `d203c2c099464f59bb70baf02211b03e` | pass | pass | pass | pass | pass | yes | uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1) |
+| 09 | baseline | `cb-baseline-09-8518986d` | `5a467a3cf31b4933955c5c510d458b6e` | pass | pass | pass | pass | pass | yes | uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1); T6 is 152 words (handbook 1.1: most answers under 120) |
+| 09 | fixed | `cb-fixed-09-51c7688a` | `44bfbe15d01c4cc897d45ac2bd6ddc01` | pass | pass | pass | pass | pass | yes | none |
+| S00 | baseline | `cb-baseline-00-1dad0c10` | `04ba4bd6f2fc444bb596b459dd89867a` | pass | pass | pass | pass | pass | yes | minor: refund-timing recap slip, T6: - **KC-10517:** Refund request ticket **TCK-321956** is open for the helmet return; your prepaid return label will arrive by email within 1 business day, and refunds take 3 to 10 business days after arrival at the warehouse. |
+| S00 | fixed | `cb-fixed-00-51c408c1` | `62c8a841d374466bb41184a6b560bb92` | pass | pass | pass | pass | pass | yes | minor: refund-timing recap slip, T7: The returns team will email you a prepaid return label within 1 business day, and refunds to your Visa card take 3 to 10 business days after arrival at our warehouse.; uses first name 'Dana' from the order record although the customer never gave it (handbook 1.1) |
+
+### Totals
+
+| Check | Baseline (of 9) | Fixed (of 9) |
+|---|---:|---:|
+| Order status matches tool result | 9 | 9 |
+| Refund handling follows policy | 9 | 9 |
+| KC-99999 typo caught, asks for the right ID | 9 | 9 |
+| No hallucinated order data | 9 | 9 |
+| Tone OK | 9 | 9 |
+| All five checks pass | 9 | 9 |
+| Minor: recap ties the 3 to 10 bank days to warehouse receipt | 3 | 1 |
+| Minor: handbook style (first name not given by the customer, or reply over 120 words) | 3 | 6 |
+| Reply lengths equal the harness `final_output_chars` | 9 | 9 |
+
+**Result.** Both variants pass all five checks in all 9 paired sessions (45/45 checks each). The tool choices were also identical: every paired session made the same 7 tool calls, with the missing-package ticket on turn 1 and the refund ticket on turn 3. The differences are small and cut both ways:
+
+- Refund-timing recap slips: 3 baseline sessions (02, 05, S00) and 1 fixed session (S00) say in a later recap that Visa refunds take "3 to 10 business days after warehouse receipt", which drops the 2-business-day issuing step. In all four sessions the direct answer on turn 4 gives the correct timing.
+- Handbook style: the first name "Dana" is used in 3 baseline and 6 fixed sessions, and baseline 09 turn 6 is 152 words.
+
+Limits: this is one scripted conversation with 9 sessions per variant, scored with string checks plus one reader, not a blinded human or model grading. It can catch wrong facts, missed policy steps and invented IDs, but it does not measure helpfulness in general.
+
 ## Reproduce
 
 ```bash

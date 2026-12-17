@@ -29,7 +29,7 @@ Current time: 2026-12-16T16:03:18+00:00 | request_id: 333f2918-49e2-41c5-b0de-39
 
 Gemini caches prompts by **prefix**. Requests that start with the same tokens (at least 4,096 of them on Gemini 3 models) can reuse the cached part at a 90% discount. A line that changes on every call at the very top of the prompt means no two requests share a long prefix. So the handbook, re-sent on every model call, is billed at full price every time.
 
-I ran both variants as a controlled experiment: **9 sessions each, 8 turns per session, 270 real model calls**, alternating baseline and fixed sessions so that time of day and server load hit both equally The target was 10 per variant: 503 errors broke several sessions, and the free tier's daily request quota ran out before the last re-run could finish, so N = 9 complete pairs (every failed attempt is listed in the evidence).
+I ran both variants as a controlled experiment: **9 sessions each, 8 turns per session, 270 real model calls**, alternating baseline and fixed sessions so that time of day and server load hit both equally. The target was 10 per variant: 503 errors broke several sessions, and the free tier's daily request quota ran out before the last re-run could finish, so N = 9 complete pairs (every failed attempt is listed in the evidence).
 
 ## Demo
 
@@ -41,13 +41,6 @@ I ran both variants as a controlled experiment: **9 sessions each, 8 turns per s
 Terminal replay of the real smoke run (2026-12-16, 17:03 WAT). The lines are the unedited stdout of that run; only the timing is compressed:
 
 ![Terminal replay of a real smoke run: baseline calls show cached=None, fixed calls show cached=4,000-8,000 tokens](./demo/smoke_replay.gif)
-
-Video plan (what the recording should show, in order):
-1. Run `./scripts/smoke.sh gemini` in a terminal. Baseline calls print `cached=None`; fixed calls print `cached=4045`, `cached=6045`, ...
-2. Open the baseline trace in Sentry (Agent Activity tab) and select a chat span: no cache-read tokens, and the system instructions start with the timestamp line.
-3. Open the fixed trace: the same span shows `gen_ai.usage.cache_read.input_tokens`, and the system instructions start with the handbook.
-4. Dashboards → AI Agents Model Details, Token Types widget, environment:baseline, then environment:fixed.
-5. Explore → Agents → Conversations: open one conversation, scroll to the failed `lookup_order` call.
 
 ## Code
 
@@ -104,6 +97,8 @@ At first glance both variants look identical: same model, same number of model c
 | Output tokens | 3,714 | 3,698 |
 | Tool calls / errors | 7.0 / 1.0 | 7.0 / 1.0 |
 
+**Did the fix change the answers?** I checked afterwards, without re-running anything: Sentry stores each chat span's output (`gen_ai.output.messages`), so I pulled the final reply of every turn of the 9 paired sessions from Sentry and scored it against a short checklist. The checks were: the order status matches the `lookup_order` result, refund handling follows the policy, the KC-99999 typo is caught and the agent asks for the right number, no invented order data, and tone. Most of this is deterministic comparison with the tool results recorded on the tool spans; the rest is a rubric read of all 144 replies. Both variants passed all five checks in all 9 sessions (45 of 45 checks each), and both made the same tool calls. The small slips cut both ways: a recap shortened the refund timing in 3 baseline sessions and 1 fixed one, and the fixed sessions more often used the customer's first name, which the handbook allows only if the customer gave it. This is one scripted conversation, so it shows the fix did not break these answers, not that quality is identical in general. Details: "Answer quality: baseline vs fixed" in evidence.md; the replies are in submission/quality/.
+
 ### 2. What went wrong
 
 The difference is in one attribute. On baseline chat spans, `gen_ai.usage.cache_read.input_tokens` is missing, which means Gemini reported zero cached tokens. Open the span's system instructions and the cause is the first line: `Current time: ... | request_id: ...`, different on every turn. In the Models dashboard's **Token Types** widget, baseline is almost entirely uncached input.
@@ -144,9 +139,9 @@ At paid-tier prices, that is about **USD 15.62 saved per 1,000 conversations** f
 
 **Honest limits:**
 
-- **Free-tier caching is undocumented.** Google's pricing page lists context caching for gemini-3.5-flash-lite on the Free tier as "Not available". The free-tier API still reported cached tokens, and that is what I measured. Implicit caching is best-effort: even the fixed variant caches in blocks of about 2,000 tokens and never reaches 100%.
-- **Baseline is not exactly zero.** 1 of 135 baseline calls still got a partial cache hit (largest: 6,008 tokens). An unpaired baseline session excluded from the headline also had 1 hit(s) (largest: 6,015 tokens). Google does not document why. I report it as measured.
-- **Retries and 503s.** Gemini returned 92 transient errors (mostly 503 'model is experiencing high demand') and 0 per-minute 429s; each was retried with capped back-off, logged, and left an error chat span in its trace. 1 request hit the daily free-tier quota (HTTP 429), which ended the run. 8 of 28 session attempts failed when errors outlasted the retry budget. A failed session was re-run once after a 60 s cool-down; sessions still missing were topped up by a second, supplementary run, and any session left without a partner is excluded from the headline (2 completed baseline sessions). Every attempt, failed or excluded, is in the evidence table with its trace link. The main run allowed 5 retries per call; the supplementary run (18:03 WAT) allowed 8 because of the 503 storm. Same model, prompts and settings otherwise. Latency covers the calls of the paired sessions; retry back-off and pacing waits are excluded and reported separately. I don't claim a latency win: under this load the fixed variant's median call was slower, and the fix is about price.
+- **Free-tier caching is undocumented.** Google's pricing page lists context caching for gemini-3.5-flash-lite on the Free tier as "Not available". The free-tier API still reported cached tokens, and that is what I measured. So the cache reads in these traces, such as `gen_ai.usage.cache_read.input_tokens` = 4,044 of 6,619 on the fixed turn-2 span, are Gemini implicit caching that did show up on this free tier. Implicit caching is best-effort: even the fixed variant caches in blocks of about 2,000 tokens and never reaches 100%.
+- **Baseline is not exactly zero.** 1 of 135 baseline calls still got a partial cache hit (largest: 6,008 tokens). An unpaired baseline session excluded from the headline also had 1 cache hit (6,015 tokens). Google does not document why. I report it as measured.
+- **Retries and 503s.** Gemini returned 92 transient errors (mostly 503 'model is experiencing high demand') and 0 per-minute 429s; each was retried with capped back-off, logged, and left an error chat span in its trace. 1 request hit the daily free-tier quota (HTTP 429), which ended the run. 8 of 28 session attempts failed when errors outlasted the retry budget. A failed session was re-run once after a 60 s cool-down; sessions still missing were topped up by a second, supplementary run, and any session left without a partner is excluded from the headline (2 completed baseline sessions). Every attempt, failed or excluded, is in the evidence table with its trace ID. The main run allowed 5 retries per call; the supplementary run (18:03 WAT) allowed 8 because of the 503 storm. Same model, prompts and settings otherwise. Latency covers the calls of the paired sessions; retry back-off and pacing waits are excluded and reported separately. I don't claim a latency win: under this load the fixed variant's median call was slower, and the fix is about price.
 - **Equivalent cost, not money spent.** The run used the free tier and cost nothing. Dollar figures apply the paid Standard-tier prices (input 0.30, cached 0.03, output 2.50 USD per 1M tokens, fetched 2026-12-16) to the measured tokens.
 - **It is a demo.** The shop, orders and policies are fake, and the user turns are scripted. The model's replies and tool choices are real and vary from run to run.
 
@@ -154,10 +149,12 @@ At paid-tier prices, that is about **USD 15.62 saved per 1,000 conversations** f
 
 <!-- DEV NOTE: upload every image below (screenshots/*.png, charts/*.png, demo/smoke_replay.gif) to DEV's image uploader and replace each relative path (./screenshots/..., ./charts/..., ./demo/...) with the uploaded URL. Relative paths will not render in the published post. -->
 
-All 28 sessions, with trace links, conversation IDs, tokens and Sentry-vs-local cost, are in the evidence table (evidence.md in the repo). The screenshots use session 00, the first pair of the run, not a hand-picked one.
+All 28 sessions, with trace IDs, conversation IDs, tokens and Sentry-vs-local cost, are in the evidence table (evidence.md in the repo). The screenshots use session 00, the first pair of the run, not a hand-picked one.
 
-- Baseline session 00: [d5f6fd99f2914d259abde86eb5a687a3](https://individual-es.sentry.io/explore/traces/trace/d5f6fd99f2914d259abde86eb5a687a3), conversation `cb-baseline-00-be0668b1`
-- Fixed session 00: [c29fdaf2dd2d42efa83d22039e446450](https://individual-es.sentry.io/explore/traces/trace/c29fdaf2dd2d42efa83d22039e446450), conversation `cb-fixed-00-71b6abdc`
+The Sentry org is private, so the trace IDs are listed as plain IDs, not links. They are there so readers can match them to the screenshots below and to `results/real/20261216-181019-combined/sessions.csv` in the repo. Every claim in this post is backed by a screenshot or a file in the repo.
+
+- Baseline session 00: trace `d5f6fd99f2914d259abde86eb5a687a3`, conversation `cb-baseline-00-be0668b1`
+- Fixed session 00: trace `c29fdaf2dd2d42efa83d22039e446450`, conversation `cb-fixed-00-71b6abdc`
 
 ![AI Agents Overview dashboard for the run window](./screenshots/01-agents-overview.png)
 *AI Agents Overview, 2026-12-16 17:10 to 18:10 WAT (UTC+1), i.e. 16:10 to 17:10 UTC, all environments: **435 LLM Calls**, **2,576,386 Tokens Used**, and the traces table with spans, errors, LLM calls, tool calls, tokens and total cost per trace. These totals cover all 28 session traces in the window, including the 8 failed attempts. The headline numbers in the table above come from the 9 completed pairs only.*
