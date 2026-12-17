@@ -38,3 +38,11 @@ Notes
 - Segment 1 is a replay, not a live run, and the video itself says so. It is the 17:03 WAT smoke run (1 session per variant), not the full experiment.
 - The dashboard shots in segments 5–6 show window totals for all traces, including failed attempts (baseline cached 12,023 of 1,221,083; fixed 690,746 of 1,273,505). The caption deliberately quotes the headline from the 9 completed pairs (0.6% vs 54.7%). See "Dashboard reconciliation" in evidence.md.
 - If page loads are slow, trim the waits in editing rather than shortening the dwell on the span attributes.
+
+## How the final video was made
+
+The finished demo is `submission/demo/cache_breaker_demo.mp4` (73.3 s, 1920x1080, H.264, 30 fps, silent). The x11grab screen recording could not capture the browser window, so segments 2–8 were built from 17 real browser viewport captures (1920x1072) in `submission/demo/frames/` instead of a live recording. Segment 1 is still `smoke_replay_14s.mp4`, scaled and padded to 1920x1080, and it keeps its own "REPLAY of a real run" label.
+
+Each browser frame gets a slow zoom/pan toward the value that matters in that shot (the 6,181 / 4,044 token rows, the "Current time:" line, the handbook title, the Token Types legend, Model Cost $0.298, the conversation header stats, the red `lookup_order` KC-99999 row, and the "Sorry, typo" correction). A red outline appears around that value partway through the shot. Shots are joined with 0.4 s crossfades. The caption lines from the table above are burned in at the bottom, and a small "Real Sentry data · captured from browser" label sits in the top-right corner from segment 2 until the end card. The end card has no caption.
+
+Rebuild with `python3 submission/demo/build_demo.py` (needs ffmpeg and Pillow). `demo_contact_sheet.png` shows 9 frames sampled from the final video.
